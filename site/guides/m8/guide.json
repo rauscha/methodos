@@ -430,6 +430,146 @@
       ]
     },
     {
+      "id": "polar-orbit",
+      "group": "Songs",
+      "title": "Polar Orbit",
+      "description": "A slow ambient build, 78 BPM in F, with no samples at all: a satellite pass in twelve rows. A stack of fifths renamed by the bass, a seven-note bell tune stepped by a table, random data ticks, drums from a sine and noise, a wonky whistle lead, and Live mode to perform it. DRAFT.",
+      "layout": "steps",
+      "pages": [
+        {
+          "id": "polar-orbit-1",
+          "title": "The plan and the setup",
+          "file": "pages/polar-orbit-1.html",
+          "summary": "The satellite pass, why there are no samples, the eight tracks, and how the song adds one layer a step; a new song at 78 BPM.",
+          "tags": [
+            "harmony",
+            "setup"
+          ]
+        },
+        {
+          "id": "polar-orbit-2",
+          "title": "The sky",
+          "file": "pages/polar-orbit-2.html",
+          "summary": "The Hypersynth pad: five notes stacked in fifths, two chord banks swapped with CRD, the sine shapes, and a filter sweep written with REP and RTO.",
+          "tags": [
+            "hypersynth",
+            "harmony",
+            "rep"
+          ],
+          "links": [
+            "sky-pad"
+          ]
+        },
+        {
+          "id": "polar-orbit-3",
+          "title": "The ground",
+          "file": "pages/polar-orbit-3.html",
+          "summary": "The FM bass, and one chord with four names: the pad holds still while the bass walks D, B♭, F, C under it.",
+          "tags": [
+            "bass",
+            "fm",
+            "harmony"
+          ],
+          "links": [
+            "ground-bass",
+            "sky-pad"
+          ]
+        },
+        {
+          "id": "polar-orbit-4",
+          "title": "Air and dust",
+          "file": "pages/polar-orbit-4.html",
+          "summary": "Textures without samples: GRANULAR CLOUD for the sky, PARTICLE NOISE for the crackle, FILTERED NOISE for the hiss.",
+          "tags": [
+            "macrosynth",
+            "texture"
+          ],
+          "links": [
+            "air-and-dust"
+          ]
+        },
+        {
+          "id": "polar-orbit-5",
+          "title": "The signal",
+          "file": "pages/polar-orbit-5.html",
+          "summary": "A seven-note bell tune from a TIC 00 table, eighth-note slots on a chance, polymeter, and SED for randomness that repeats.",
+          "tags": [
+            "tables",
+            "chance",
+            "fm",
+            "generative"
+          ],
+          "links": [
+            "signal-bell",
+            "tables"
+          ]
+        },
+        {
+          "id": "polar-orbit-6",
+          "title": "Telemetry",
+          "file": "pages/polar-orbit-6.html",
+          "summary": "Data ticks from DIGITAL MOD: a random byte every hit with COL and RNL, chances, MTT nudges and RET rolls.",
+          "tags": [
+            "macrosynth",
+            "random",
+            "micro-timing"
+          ],
+          "links": [
+            "telemetry-ticks"
+          ]
+        },
+        {
+          "id": "polar-orbit-7",
+          "title": "The pulse",
+          "file": "pages/polar-orbit-7.html",
+          "summary": "Drums from scratch: a kick from a sine and a pitch drop, a rim from filtered noise, half-time, a late rim, and the bass ducking.",
+          "tags": [
+            "drums",
+            "wavsynth",
+            "envelope"
+          ],
+          "links": [
+            "drums-from-scratch"
+          ]
+        },
+        {
+          "id": "polar-orbit-8",
+          "title": "The theme",
+          "file": "pages/polar-orbit-8.html",
+          "summary": "The whistle lead: a melody built on one Lydian note, slides, a late vibrato, and the B section's counter-line.",
+          "tags": [
+            "lead",
+            "melody",
+            "wavsynth"
+          ],
+          "links": [
+            "whistle-lead"
+          ]
+        },
+        {
+          "id": "polar-orbit-9",
+          "title": "The build",
+          "file": "pages/polar-orbit-9.html",
+          "summary": "Twelve rows of one layer at a time: chances rising and falling, fades with VOL and REP, THO, and an ending with HOP FF.",
+          "tags": [
+            "arrangement",
+            "song view"
+          ]
+        },
+        {
+          "id": "polar-orbit-10",
+          "title": "Live mode and the mix",
+          "file": "pages/polar-orbit-10.html",
+          "summary": "Performing the pass in Live mode, track by track; then the reverb, the delay, the side low cut and the limiter.",
+          "tags": [
+            "live mode",
+            "mix",
+            "eq"
+          ]
+        }
+      ]
+    },
+    {
       "id": "techniques",
       "title": "Techniques",
       "description": "Hands-on walkthroughs of Tables and sampling.",
@@ -669,6 +809,109 @@
             "low-tide-8",
             "sampling"
           ]
+        },
+        {
+          "id": "sky-pad",
+          "title": "Sky pad",
+          "file": "pages/sky-pad.html",
+          "summary": "A wide, slightly seasick Hypersynth chord in stacked fifths on one held note; two banks, a seven-bar filter breath. Polar Orbit, track 4.",
+          "tags": [
+            "hypersynth",
+            "pad",
+            "polar orbit"
+          ],
+          "links": [
+            "polar-orbit-2",
+            "tide-pad"
+          ]
+        },
+        {
+          "id": "ground-bass",
+          "title": "Ground bass",
+          "file": "pages/ground-bass.html",
+          "summary": "A warm near-sine FM bass with its own quiet octave, so the low F reads on small speakers. Polar Orbit, track 3.",
+          "tags": [
+            "fm",
+            "bass",
+            "polar orbit"
+          ],
+          "links": [
+            "polar-orbit-3",
+            "fm-sub"
+          ]
+        },
+        {
+          "id": "air-and-dust",
+          "title": "Air and dust",
+          "file": "pages/air-and-dust.html",
+          "summary": "Sky, crackle and hiss from the Macrosynth's noise models: GRANULAR CLOUD, PARTICLE NOISE, FILTERED NOISE.",
+          "tags": [
+            "macrosynth",
+            "texture",
+            "polar orbit"
+          ],
+          "links": [
+            "polar-orbit-4",
+            "field-loop"
+          ]
+        },
+        {
+          "id": "signal-bell",
+          "title": "Signal bell",
+          "file": "pages/signal-bell.html",
+          "summary": "A glassy, slightly inharmonic FM bell whose TIC 00 table plays a seven-note tune, one note per ring. Polar Orbit, track 5.",
+          "tags": [
+            "fm",
+            "bell",
+            "tables"
+          ],
+          "links": [
+            "polar-orbit-5",
+            "struck-bell"
+          ]
+        },
+        {
+          "id": "telemetry-ticks",
+          "title": "Telemetry ticks",
+          "file": "pages/telemetry-ticks.html",
+          "summary": "Tiny data chirps from DIGITAL MOD, a random byte each hit, with a Geiger click from CLOCKED NOISE.",
+          "tags": [
+            "macrosynth",
+            "texture",
+            "random"
+          ],
+          "links": [
+            "polar-orbit-6"
+          ]
+        },
+        {
+          "id": "drums-from-scratch",
+          "title": "Drums from scratch",
+          "file": "pages/drums-from-scratch.html",
+          "summary": "A kick from a Wavsynth sine and a pitch drop, and a dusty rim from filtered noise.",
+          "tags": [
+            "wavsynth",
+            "macrosynth",
+            "drums"
+          ],
+          "links": [
+            "polar-orbit-7",
+            "drum-kit"
+          ]
+        },
+        {
+          "id": "whistle-lead",
+          "title": "Whistle lead",
+          "file": "pages/whistle-lead.html",
+          "summary": "A wonky Wavsynth flute-whistle: a slow wow, a touch of drive, and a vibrato that arrives late.",
+          "tags": [
+            "wavsynth",
+            "lead",
+            "polar orbit"
+          ],
+          "links": [
+            "polar-orbit-8"
+          ]
         }
       ]
     }
@@ -678,20 +921,28 @@
     "kit/m8kit.css",
     "kit/m8kit.js",
     "patches/acid-bass.json",
+    "patches/air-and-dust.json",
     "patches/chord-stabs.json",
     "patches/drum-kit.json",
+    "patches/drums-from-scratch.json",
     "patches/faded-memory.json",
     "patches/faded-polaroid.json",
     "patches/field-loop.json",
     "patches/fm-sub.json",
     "patches/glass-keys.json",
+    "patches/ground-bass.json",
     "patches/hummed-voice.json",
     "patches/polaroid-lead.json",
     "patches/sampling.json",
+    "patches/signal-bell.json",
+    "patches/sky-pad.json",
     "patches/struck-bell.json",
     "patches/table-arp.json",
+    "patches/telemetry-ticks.json",
+    "patches/whistle-lead.json",
     "songs/faded-polaroid.json",
     "songs/low-tide.json",
-    "songs/overpass.json"
+    "songs/overpass.json",
+    "songs/polar-orbit.json"
   ]
 }

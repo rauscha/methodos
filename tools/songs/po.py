@@ -225,8 +225,14 @@ CL = [("90", "F-5", "54", "bar 1, over D: the third of Dm11", None),
 for num, n, v, t, psl in CL:
     ph(num, 6, "counter-line, " + t, 8, [Row(0, n, v, "07", fx=[psl] if psl else [],
        note="a slow slide up from the note before" if psl else "")], tie_out=True)
-P["90"].about = ("One long note a bar, following the bass from above. Row 08 plays these same phrases an "
-                 "octave up: chain 63 has 0C in every TSP cell.")
+# Applied by the orchestrating session (2026-12-11): the first note enters on beat 3, so the
+# theme's last note (A5; C6 in row 07) is held over the bar line for two beats first.
+P["90"].rows = [Row(8, "F-5", "54", "07", note="enters on beat 3: until then the theme's last note holds over the bar line")]
+P["90"].title = "counter-line, bar 1, over D: the third of Dm11, from beat 3"
+P["90"].staff_override = "| (the theme's last note, tied) half  F5 half → |"
+P["90"].about = ("One long note a bar, following the bass from above. The first one waits until beat 3, so "
+                 "the theme's last note (A5, the fifth of Dm11) rings over the bar line for two beats. Row 08 "
+                 "plays these same phrases an octave up: chain 63 has 0C in every TSP cell.")
 
 # ======================================================================= track 7: sky (08)
 ph("70", 7, "sky on F (A)", 4, [Row(0, "F-4", "60", "08", note="the pad's root, an octave up")],
@@ -242,6 +248,9 @@ ph("FD", "any", "OFF", 9, [Row(0, "OFF")], about="Shared: an OFF on row 0 starts
    staff="| rest whole (the OFF on row 0 releases the note) |")
 ph("FE", "any", "empty", 2, [], about="Shared: empty. Whatever is sounding carries on.",
    staff="| no new note (whatever is sounding carries on) |")
+ph("FC", "any", "the end: HOP FF", 9, [Row(15, fx=["HOP FF"], note="HOP FF stops this track (manual p. 77)")],
+   about="Shared: the last phrase of every track in row 0B. Row F's HOP FF stops the track instead of letting it loop back to row 00.",
+   staff="| no new note; the track stops after row F |")
 
 # ======================================================================= chains
 E7 = ["FE"] * 7
@@ -269,23 +278,28 @@ C = {
     "64": ["60", "FE", "62", "69", "FE", "6A", "FE", "FE"],
     # tracks 7 and 8
     "70": ["70"] + E7, "71": ["71"] + E7,
-    "80": ["80"] + E7, "81": ["80", "FE", "FE", "FD", "FE", "FE", "FE", "FE"],
+    "80": ["80"] + E7, "81": ["80", "FE", "FE", "FD", "FE", "FE", "FE", "FC"],
+    # row 0B: the hiss's last fade, ending in HOP FF (chain 14 is also row 03's, so a copy)
+    "16": ["15", "FE", "FE", "FE", "16", "FE", "17", "FC"],
+    # the end: the silence chain with HOP FF in its last bar (row 0B, tracks 2 to 7)
+    "FD": ["FD"] + ["FE"] * 6 + ["FC"],
     # shared: the silence chain the finished song puts in every empty cell (spec.py)
     "FE": ["FD"] + E7,
 }
 CTSP = {"63": ["0C"] * 8}  # chain transpose per phrase (hex), as Low Tide's chains carry it
 
-CORDER = ["13", "14", "15", "10", "11", "12", "20", "21", "22", "23", "30", "31", "32", "40", "41", "42", "43",
-          "50", "51", "52", "53", "54", "55", "60", "61", "62", "63", "64", "70", "71", "80", "81", "FE"]
+CORDER = ["13", "14", "15", "16", "10", "11", "12", "20", "21", "22", "23", "30", "31", "32", "40", "41", "42", "43",
+          "50", "51", "52", "53", "54", "55", "60", "61", "62", "63", "64", "70", "71", "80", "81", "FE", "FD"]
 CTRACK = {k: k[0] for k in CORDER}
-CTRACK["FE"] = "any"
-CSTEP = {"13": 4, "14": 9, "15": 9, "10": 9, "11": 9, "12": 7, "20": 9, "21": 6, "22": 6, "23": 9,
+CTRACK["FE"] = CTRACK["FD"] = "any"
+CSTEP = {"13": 4, "14": 9, "15": 9, "16": 9, "10": 9, "11": 9, "12": 7, "20": 9, "21": 6, "22": 6, "23": 9,
          "30": 3, "31": 3, "32": 9, "40": 2, "41": 2, "42": 3, "43": 9,
          "50": 9, "51": 9, "52": 5, "53": 5, "54": 9, "55": 9,
-         "60": 8, "61": 8, "62": 9, "63": 9, "64": 9, "70": 4, "71": 4, "80": 4, "81": 9, "FE": 9}
+         "60": 8, "61": 8, "62": 9, "63": 9, "64": 9, "70": 4, "71": 4, "80": 4, "81": 9, "FE": 9, "FD": 9}
 CDESC = {
     "13": "hiss: struck, held", "14": "hiss: struck, fades from bar 5, off in bar 7",
-    "15": "hiss: fades in over three bars", "10": "kick, soft", "11": "kick",
+    "15": "hiss: fades in over three bars", "16": "hiss: as 14, then HOP FF: the end (row 0B)",
+    "10": "kick, soft", "11": "kick",
     "12": "kick and rim; the rim late in bars 4, 7 and 8; a ghost in bar 7",
     "20": "sparse data", "21": "data on, a roll every fourth bar", "22": "full data, seeded (the same packet each time)",
     "23": "thinning: on, sparse, then almost nothing",
@@ -298,8 +312,9 @@ CDESC = {
     "54": "thinning bells", "55": "the last few bells",
     "60": "the theme", "61": "the counter-line", "62": "the theme varied: the turn, the climb to C6",
     "63": "the counter-line an octave up (TSP 0C)", "64": "the theme's first half; the long B fades",
-    "70": "sky on F", "71": "sky on D", "80": "dust", "81": "dust, off in bar 4",
-    "FE": "silence: an OFF, then nothing (the finished song's empty cells)"}
+    "70": "sky on F", "71": "sky on D", "80": "dust", "81": "dust, off in bar 4; HOP FF at the end",
+    "FE": "silence: an OFF, then nothing (the finished song's empty cells)",
+    "FD": "the end: an OFF, then nothing, then HOP FF (row 0B's silent tracks)"}
 
 # ======================================================================= song rows
 SONG = [
@@ -314,7 +329,7 @@ SONG = [
     ("08", {1: "12", 2: "22", 3: "31", 4: "42", 5: "53", 6: "63", 7: "71", 8: "80"}),
     ("09", {1: "15", 2: "23", 3: "30", 4: "41", 5: "54", 6: "64", 7: "70", 8: "80"}),
     ("0A", {1: "13", 3: "32", 4: "43", 5: "55", 7: "70", 8: "80"}),
-    ("0B", {1: "14", 7: "FE", 8: "81"}),
+    ("0B", {1: "16", 2: "FD", 3: "FD", 4: "FD", 5: "FD", 6: "FD", 7: "FD", 8: "81"}),
 ]
 FINAL_STEP = 9  # the finished song arrives at step 9 (the build) and stays for step 10
 
@@ -352,13 +367,13 @@ ALLOWED = {
 }
 HARMONY = [  # for the spec's harmony list (bar, chord, roman, bass, upper, move, step)
     dict(bar=1, chord="Fmaj9", roman="I", bass="F", upper="F3 C4 G4 A4 E5", move="home: the five-note stack", step=2, hold=2),
-    dict(bar=3, chord="G/F", roman="II/I (Lydian)", bass="F", upper="F3 B3 G4 A4 D5", move="C4 sinks to B3, E5 to D5: the Lydian ♯4", step=2, hold=2),
+    dict(bar=3, chord="G/F", roman="II/I", bass="F", upper="F3 B3 G4 A4 D5", move="C4 sinks to B3, E5 to D5: the Lydian ♯4", step=2, hold=2),
     dict(bar=5, chord="Fmaj9", roman="I", bass="F", upper="F3 C4 G4 A4 E5", move="back up", step=2, hold=2),
-    dict(bar=7, chord="G/F", roman="II/I (Lydian)", bass="F", upper="F3 B3 G4 A4 D5", move="down again; the theme's A5 waits for Fmaj9", step=2, hold=2),
+    dict(bar=7, chord="G/F", roman="II/I", bass="F", upper="F3 B3 G4 A4 D5", move="down again; the theme's A5 waits for Fmaj9", step=2, hold=2),
     dict(bar=9, chord="Dm11", roman="vi", bass="D", upper="F3 C4 G4 A4 E5", move="the stack frozen; the bass renames it", step=3, hold=2),
     dict(bar=11, chord="B♭maj13♯11", roman="IV", bass="B♭", upper="F3 C4 G4 A4 E5", move="E is the ♯11: the dreamiest", step=3, hold=2),
     dict(bar=13, chord="Fmaj9", roman="I", bass="F", upper="F3 C4 G4 A4 E5", move="home, with the sky's D: F6/9", step=3, hold=2),
-    dict(bar=15, chord="C6 add 4", roman="V, softened", bass="C", upper="F3 C4 G4 A4 E5", move="no B, no leading tone: it leans back to F", step=3, hold=2),
+    dict(bar=15, chord="C6 add 4", roman="V", bass="C", upper="F3 C4 G4 A4 E5", move="no B, no leading tone: it leans back to F", step=3, hold=2),
 ]
 
 

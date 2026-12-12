@@ -29,6 +29,10 @@
 // false is silent (a recording), though its notes still draw and still fire trig envelopes;
 // "kick", "snare", "clap" or "hat" is a plain drum; absent is plain notes, in the family its
 // `tone` names (pad, soft, keys, bell, voice) or the kit guesses.
+//
+// Of the phrase FX, the demo plays CHA (a note's chance), SED (seeds that track's chances, so
+// they repeat), PSL, CRD, COL, TSP, GRV, DJC, TBL and TIC, and THO on a table that steps once
+// per note (TIC 00). Everything else is drawn, not heard.
 
 // ---------------------------------------------------------------- notes and numbers
 
@@ -121,7 +125,7 @@ function build(spec, step) {
               events.push(ev); last = ev;
             } else if (last) {
               // FX with no note (CRD, say): the held note keeps sounding and changes in place.
-              const ev = { ...base, note: last.note, name: last.name, v: last.v, vh: last.vh, inst: last.inst, change: true, bank: crd?.val ?? last.bank, color: last.color };
+              const ev = { ...base, note: last.note, name: last.name, v: last.v, vh: last.vh, inst: last.inst, change: true, held: true, bank: crd?.val ?? last.bank, color: last.color };
               events.push(ev); last = ev;
             } else {
               events.push({ ...base, fxOnly: true }); // commands on a track with no note (DJC)
@@ -157,8 +161,12 @@ function build(spec, step) {
 // Tables: rows of transposes (N), volumes (V) and FX, run at the instrument's TABLE TIC
 // (ticks per row) for as long as the note plays. The demo reads N, V and HOP 0Y, which
 // jumps to row Y and keeps no time of its own (unverified: see the Tables page).
+// TIC 00 steps one row per note instead (manual: "Increments table row each time the
+// instrument is triggered"): see tic0Row. The rows are drawn here as if every note plays;
+// the engine steps the table again as it plays, so a note CHA skips doesn't move it.
 function expandTables(spec, insts, events, len, on = () => true) {
   const subs = [];
+  const next = {}; // TIC 00: the row each table plays at its next note, on this track
   events.forEach((ev, k) => {
     if (ev.off || ev.fxOnly || ev.change) return;
     const inst = insts[ev.inst];
@@ -167,7 +175,14 @@ function expandTables(spec, insts, events, len, on = () => true) {
     const table = spec.tables?.[id];
     if (!table || !on(table)) return; // a table arrives at its own step
     const tic = hex(fxOf(ev, 'TIC')?.val ?? tableTic(inst) ?? '01');
-    if (!tic || tic > 0xFB) return; // TIC00 and the map modes aren't modeled
+    if (!tic) {
+      ev.tic0 = { id, base: ev.note, v0: ev.v };
+      const r = tic0Row(table, ev, next[id] ?? 0);
+      Object.assign(ev, tableRowOf(table, id, r, ev.note, ev.v));
+      next[id] = tic0Next(table, r);
+      return;
+    }
+    if (tic > 0xFB) return; // the map modes aren't modeled
     let stop = len;
     for (let j = k + 1; j < events.length; j++) if (!events[j].fxOnly) { stop = events[j].t; break; }
     const rowAt = (r) => table.rows[String(r)] ?? {};
@@ -198,6 +213,42 @@ function expandTables(spec, insts, events, len, on = () => true) {
     }
   });
   events.push(...subs);
+}
+
+// TIC 00. The row a note plays: THO 0X on the note jumps there; a row that holds only a HOP
+// is passed through at once. A HOP that shares a row with a note acts after it (tic0Next), so
+// a table's last note and its HOP can share a row, as the songs' tables are written.
+function tic0Row(table, ev, r) {
+  const tho = fxOf(ev, 'THO');
+  if (tho) r = hex(tho.val) & 0xF;
+  for (let g = 0; g < 17; g++) {
+    const row = table.rows[String(r)] ?? {};
+    const fx = row.fx ?? [];
+    const h = fx.find((f) => f.cmd === 'HOP');
+    if (!h || hex(h.val) >> 4 || row.n != null || row.v != null || fx.length > 1) return r;
+    r = hex(h.val) & 0xF;
+  }
+  return r;
+}
+function tic0Next(table, r) {
+  const h = (table.rows[String(r)]?.fx ?? []).find((f) => f.cmd === 'HOP');
+  return h && !(hex(h.val) >> 4) ? hex(h.val) & 0xF : (r + 1) % 16;
+}
+function tableRowOf(table, id, r, base, v0) {
+  const tr = table.rows[String(r)] ?? {};
+  return { note: base + sgn(tr.n ?? '00'), v: tr.v ? Math.round(v0 * hex(tr.v) / 0x7f) : v0, table: id, tableRow: r };
+}
+
+// SED XX seeds a track's random numbers (manual: "reset all random values to a specific
+// state"), so the chances after it come out the same every time. A small fixed generator.
+function seeded(seed) {
+  let a = (seed * 0x9E3779B1 + 0x6D2B79F5) >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let x = Math.imul(a ^ (a >>> 15), 1 | a);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 // The notes a Hypersynth event actually sounds: the played note plus its bank's intervals.
@@ -606,6 +657,9 @@ class Engine {
     this.tempo = model.spec.tempo;
     this.stepDur = 60 / this.tempo / 4;
     this.voices = new Map();   // "track:inst" -> voice
+    this.rng = new Map();      // track -> seeded random numbers, once a SED has played
+    this.tableAt = new Map();  // "track:table" -> the row a TIC 00 table plays next
+    this.tableLog = [];        // TIC 00 rows as played: { when, track, table, row, note }
     this.trackOut = new Map(); // track -> { gain, rev, del, analyser }
     this.starting = true;
     // Events indexed by the step they fall in, per track.
@@ -716,6 +770,8 @@ class Engine {
   }
   fire(tr, ev, when) {
     for (const f of ev.fx ?? []) if (f.cmd === 'DJC') this.djf.frequency.setTargetAtTime(djHz(hex(f.val)), when, 0.08);
+    const sed = fxOf(ev, 'SED');
+    if (sed) this.rng.set(tr.n, seeded(hex(sed.val)));
     if (ev.fxOnly) return;
     if (ev.off) {
       for (const v of this.voices.values()) if (v.track === tr.n && v.gate) v.release(when);
@@ -723,7 +779,16 @@ class Engine {
     }
     // CHA X_: the note plays with chance X out of F.
     const cha = fxOf(ev, 'CHA');
-    if (cha && !ev.change && Math.random() * 15 >= hex(cha.val) >> 4) return;
+    if (cha && !ev.change && (this.rng.get(tr.n) ?? Math.random)() * 15 >= hex(cha.val) >> 4) return;
+    // A TIC 00 table moves on only when its note really plays.
+    if (ev.tic0 && !ev.change) {
+      const { id, base, v0 } = ev.tic0, table = this.model.spec.tables[id], key = `${tr.n}:${id}`;
+      const r = tic0Row(table, ev, this.tableAt.get(key) ?? 0);
+      this.tableAt.set(key, tic0Next(table, r));
+      ev = { ...ev, ...tableRowOf(table, id, r, base, v0) };
+      this.tableLog.push({ when, track: tr.n, table: id, row: r, note: spell(ev.note) });
+      if (this.tableLog.length > 64) this.tableLog.shift();
+    }
     if (!ev.change) {
       // Trig envelopes listening for this track (SRC 80-87) or this instrument (SRC = its number).
       for (const v of this.voices.values()) {
@@ -735,16 +800,21 @@ class Engine {
     }
     const v = this.voiceFor(tr, ev.inst);
     if (!v) return; // a silent instrument: drawn, not heard
+    // A row with FX and no note keeps whatever is really sounding (a table or CHA may have
+    // changed it from what the page draws).
+    if (ev.held && v.played) ev = { ...ev, note: v.played.note, v: v.played.v };
     const notes = chordOf(this.model, ev);
     const psl = fxOf(ev, 'PSL');
     const glide = psl ? hex(psl.val) * ticks(this.tempo) : 0;
     if (ev.change) {
       if (v.gate) v.setNotes(notes, when, ev.v / 0x7f, ev, glide);
+      v.played = ev;
       return;
     }
     // One voice per track, as on the M8: a new instrument cuts the old one.
     for (const other of this.voices.values()) if (other !== v && other.track === tr.n && other.gate) other.release(when);
     v.trigger(ev, notes, when, glide);
+    v.played = ev;
   }
   pos() {
     // Song position in steps (16ths), as a float.
@@ -1131,7 +1201,10 @@ class M8Table extends Panel {
   }
   frame(s) {
     let row = -1;
-    if (s.playing && s.pos != null) {
+    // A TIC 00 table: the row the engine really played last (a skipped note doesn't move it).
+    const log = s.playing ? s.engine?.tableLog.filter((x) => x.table === this.id && x.when <= s.t) : null;
+    if (log?.length) row = log[log.length - 1].row;
+    else if (s.playing && s.pos != null) {
       for (const tr of this.model.tracks) {
         const p = s.pos % tr.len;
         let cur = null;

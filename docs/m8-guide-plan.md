@@ -1,5 +1,34 @@
 # M8 guide: plan
 
+## Revision 6, 2026-12-11: song 4, Polar Orbit
+
+DRAFT until he reviews it. At his request ("a chill ambient track, gradually building, purely on
+M8, no sampling") a relay planned the song (`docs/m8-song4-plan.md`), designed the voices and wrote
+the parts (`docs/songs/polar-orbit-*.md`, generated from `tools/songs/po.py` and
+`tools/songs/instruments.py`), and built **Polar Orbit**: steps 1-10 (`polar-orbit-1` to `-10`),
+78 BPM in F, no Sampler. A stacked-fifths Hypersynth pad renamed by an FM bass, GRANULAR CLOUD
+and PARTICLE NOISE textures, an FM bell whose TIC 00 table plays a seven-note tune against six
+rings a bar, DIGITAL MOD ticks with RNL, a sine-and-noise kick and rim, a Wavsynth whistle lead,
+an additive build that ends with `HOP FF`, and Live mode. Spec by `tools/m8_polar_orbit.py`.
+Seven new patch cards: Sky pad, Ground bass, Air and dust, Signal bell, Telemetry ticks, Drums
+from scratch, Whistle lead. Two decisions the orchestrating session made: the counter-line enters
+on beat 3 so the theme's last note holds over the bar line, and the song stops after row 0B
+instead of looping. Open choices (the hiss on track 1, the B section's F-over-E rub, row 08's G6
+ending) are in `.choice` boxes.
+
+**The kit** (`site/guides/m8/kit/m8kit.js`) now steps a TIC 00 table one row per note that
+plays: a note CHA skips doesn't move it, `THO 0X` jumps it, a row holding only a HOP is passed
+through, and a HOP that shares a row with a note acts after that note. The table mirror follows
+the rows really played. `SED` seeds a track's chances, so they repeat after it. An FX-only row
+keeps the note really sounding. Overpass's stab table (TIC 00, step 7 on) now cycles its
+velocities in the demo, as its page describes; the other songs' specs and models are unchanged.
+
+**Unverified on the device**, flagged on the pages: TIC 00 with a shared HOP (seven rings a
+cycle), THO and CHA on a TIC 00 table, REP's quarter steps and the cutoff command, VOL fades,
+`HOP FF` ending the song, Live mode's behavior after a cued chain, and whether rows after a SED
+stay seeded (the manual's wording says they do, which would make the parts sheet's "not seeded"
+rows repeat too).
+
 ## Revision 5, 2026-10-29: songs 2 and 3, and the book edition
 
 DRAFT until he reviews it. At his request a relay of agents planned (`docs/m8-songs-plan.md`),

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drums from scratch</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+
+<m8-player src="../patches/drums-from-scratch.json" focus="1" label="The kick and rim, as plain drums, with the bass behind"></m8-player>
+
+<p class="kicker">Patch card · Wavsynth and Macrosynth · drums</p>
+<h1>Drums from scratch</h1>
+
+<p>A kick from a sine wave and a pitch drop, and a rim from a burst of filtered noise: a soft, round thump
+felt more than heard, and a dry, dusty rim. Polar Orbit's beat (<a href="page:polar-orbit-7">step 7</a>).
+The <a href="page:drum-kit">No-sample drum kit</a> uses the Macrosynth's ready-made drum models; these are
+built from the raw shapes.</p>
+
+<p class="demo-note app-only">The demo plays a plain kick and snare where these land.</p>
+
+<h2>00 WALL KICK</h2>
+<m8-instrument inst="00"></m8-instrument>
+<ul>
+  <li><b>WAVSYNTH SINE</b> through a lowpass at <b>60</b>, with <b>AMP 20</b> into the <b>SIN</b> limiter: a soft
+  rounding that reads on small speakers.</li>
+  <li><b>MOD 1, ADSR</b>: about 4 ms in (kills the click), about 0.35 s decay, <b>SUS 00</b>: it dies by itself.</li>
+  <li><b>MOD 2, AHD on PITCH, AMT 60, DEC 05</b>: the drop onto C2 in 0.16 s, a "thoom".</li>
+</ul>
+
+<h2>01 DUST RIM</h2>
+<m8-instrument inst="01"></m8-instrument>
+<ul>
+  <li><b>29 FILTERED NOISE</b>: TIMBRE <b>40</b> gives a faint wooden pitch at the note, COLOR <b>C0</b> brush
+  and air, DEGRADE <b>10</b> dust.</li>
+  <li><b>HOLD 01, DEC 06</b>: a little over a sixteenth. Note <code>D-6</code>.</li>
+</ul>
+
+<h2>Play it</h2>
+<m8-phrase phrase="14"></m8-phrase>
+<p>Kick on 1 and the "and" of 2, rim on 3 (half-time), sometimes <code>MTT 06</code> late, a ghost on the
+"and" of 4.</p>
+
+<h2>Try</h2>
+<ul>
+  <li>The kick's MOD 2 DEC at <code>0C</code> and the note at <code>G-2</code>: a tom.</li>
+  <li>The rim's COLOR at <code>40</code> and the note at <code>A-5</code>: a fuller snare.</li>
+</ul>
+
+<p class="unverified">Not yet tried on an M8: the pitch envelope's amount and sign, SIZE on a sine, and the
+ADSR targets.</p>
+</main>
+</body>
+</html>

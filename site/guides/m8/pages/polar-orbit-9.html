@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Orbit 9: the build</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+<m8-player src="../songs/polar-orbit.json" step="9" label="The whole pass, rows 00 to 0B, on plain tones; the dust and hiss are silent"></m8-player>
+
+<p class="kicker">Polar Orbit · step 9 of 10</p>
+<h1>The build</h1>
+
+<p>Twelve song rows of eight bars, about five minutes: the satellite's pass. Until row 06 the song only
+ever adds: one new layer per row, each one quiet enough that you notice it a moment after it arrives.
+After the peak in rows 07 and 08, the parts leave in roughly the order they came, and the song ends on
+the hiss it started with. Then it stops.</p>
+
+<m8-song></m8-song>
+
+<table class="values">
+  <thead><tr><th>Row</th><th>Section</th><th>In</th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td>00</td><td>Horizon</td><td>pad, sky, dust, hiss</td><td>The pad fades in under a shut filter that opens over six bars.</td></tr>
+    <tr><td>01</td><td>Signal found</td><td>bells</td><td>Sparse bells, seeded, the tune from its first note.</td></tr>
+    <tr><td>02</td><td>The ground</td><td>bass</td><td>The F pedal.</td></tr>
+    <tr><td>03</td><td>Data</td><td>ticks</td><td>Sparse ticks; bells fuller; the hiss fades out from bar 5.</td></tr>
+    <tr><td>04</td><td>Pulse</td><td>kick</td><td>The kick alone, soft; ticks on; bells full and seeded.</td></tr>
+    <tr><td>05</td><td>The theme</td><td>lead</td><td>The theme.</td></tr>
+    <tr><td>06</td><td>Overhead</td><td>rim</td><td>B: the bass walks under the frozen chord; the rim on 3; the counter-line; the sky on D.</td></tr>
+    <tr><td>07</td><td>Zenith</td><td></td><td>A: full ticks, seeded; the theme varied.</td></tr>
+    <tr><td>08</td><td>The pass again</td><td></td><td>B: the counter-line an octave up; the same ticks as row 07.</td></tr>
+    <tr><td>09</td><td>Losing signal</td><td></td><td>The drums go and the hiss fades back in; ticks and bells thin; the theme's first half, its B fading.</td></tr>
+    <tr><td>0A</td><td>Setting</td><td></td><td>The last bells; the last F, off in bar 6; the pad's filter closing, off in bar 7.</td></tr>
+    <tr><td>0B</td><td>Hiss</td><td></td><td>The sky lets go at once, the dust in bar 4, the hiss fades out last; every track stops.</td></tr>
+  </tbody>
+</table>
+
+<div class="listen"><span class="label book-only">Listen for</span><span class="app-only">Press Play and let it
+run; the strip reads the song row. </span><span class="book-only">Play from row 00 and let it run. </span>The
+arrivals are easy to miss on purpose: try to name the new part in each of rows 01 to 06 as it comes in.
+Then row 06: the first time the pad stops breathing and the bass starts to move.</div>
+
+<h2>Lay it out</h2>
+<ol class="do">
+  <li>Your workbench rows hold the full A loop (00) and B loop (01). Copy them down first: on row 00,
+  track 1, <kbd>SHIFT</kbd>+<kbd>OPTION</kbd>, move right to track 8, <kbd>OPTION</kbd> copies. Paste with
+  <kbd>SHIFT</kbd>+<kbd>EDIT</kbd> on row 07. Copy row 01 the same way to rows 06 and 08.</li>
+  <li>Make the new chains below, then fill every cell from the song screen above. Cells that read FE are
+  the silence chain, as in the earlier songs: an empty cell would send its track back to the top of its list.</li>
+  <li>Edit rows 00 to 05 last: they're the build, mostly fewer parts than the loop.</li>
+</ol>
+<m8-chain chain="FE" compact></m8-chain>
+
+<h2>New chains</h2>
+<table class="values">
+  <thead><tr><th>Chain</th><th>Track</th><th>Phrases</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td>10, 11</td><td>1</td><td>10 or 11, eight times</td><td>the kick alone: soft (row 04), then full (row 05)</td></tr>
+    <tr><td>14</td><td>1</td><td>15 FE FE FE 16 FE 17 FE</td><td>the hiss, fading out from bar 5 (row 03)</td></tr>
+    <tr><td>15</td><td>1</td><td>18 FE FE 19, then FE</td><td>the hiss fading in (row 09)</td></tr>
+    <tr><td>16</td><td>1</td><td>as 14, ending FC</td><td>the hiss's last fade, then the end (row 0B)</td></tr>
+    <tr><td>20, 23</td><td>2</td><td>sparse; thinning</td><td>the ticks arriving (row 03) and leaving (row 09)</td></tr>
+    <tr><td>32</td><td>3</td><td>37 FE FE FE FE FD FE FE</td><td>the last F, off in bar 6</td></tr>
+    <tr><td>40, 43</td><td>4</td><td>step 2's opening; the closing</td><td>the filter opening (row 00) and closing (row 0A)</td></tr>
+    <tr><td>50, 51</td><td>5</td><td>52 51 50 51…; 50 51…</td><td>sparse bells, the first seeded</td></tr>
+    <tr><td>54, 55</td><td>5</td><td>thinning; 5A 5B 5A FE 5A FE FE FE</td><td>the bells breaking up; the last few</td></tr>
+    <tr><td>62</td><td>6</td><td>60 FE 67 63 60 64 65 68</td><td>the theme varied: a turn before the B, the climb to C6</td></tr>
+    <tr><td>63</td><td>6</td><td>as 61, TSP 0C on every row</td><td>the counter-line an octave up</td></tr>
+    <tr><td>64</td><td>6</td><td>60 FE 62 69 FE 6A FE FE</td><td>the theme's first half; the long B fades</td></tr>
+    <tr><td>81</td><td>8</td><td>80 FE FE FD FE FE FE FC</td><td>the dust, off in bar 4, then the end</td></tr>
+    <tr><td>FD</td><td>any</td><td>FD, six FE, FC</td><td>the end: silence, then HOP FF (row 0B)</td></tr>
+  </tbody>
+</table>
+
+<h3>The bells: CHA up, then down</h3>
+<p>The bells arrive sparse (two or three slots a bar, half of them on a chance), fill to four, then six,
+and thin out again as the satellite sets. Row 01's chain 50 starts with phrase 52: <code>SED 07</code> on
+row 0 with no note, and <code>THO 00</code> beside the first bell, which jumps the table back to row 0.
+The signal always arrives the same way, starting on A5, whichever row playback started from.</p>
+<m8-phrase phrase="52" compact></m8-phrase>
+<p class="unverified">THO on a TIC 00 table. Start the song from row 05, let it run into row 00 and on to row 01.
+<b>Report back:</b> is row 01's first bell A5, then E6? If A5 comes second, THO acted after the bell: move
+<code>THO 00</code> to row 0 of phrase 52, beside the SED.</p>
+
+<h3>Fades without an LFO: VOL and REP</h3>
+<p>The hiss fades out over bars 5 to 7 of row 03, so it's gone a bar before the kick arrives, and back in
+over three bars of row 09. The lead's last long B5 fades the same way in row 09. <code>VOL</code> offsets
+the instrument's volume (manual p. 82): <code>VOL 00</code> changes nothing but gives the REP a command to
+repeat, and <code>REP F8</code> takes a little off every row. An OFF with <code>REP 00</code> ends it.</p>
+<m8-phrase phrase="16" compact></m8-phrase>
+<m8-phrase phrase="17" compact></m8-phrase>
+<p class="unverified">That <code>VOL</code> is relative and REP fades it. <b>Report back:</b> does row 03's hiss
+fade over bars 5 to 7, and row 09's B5 over bars 4 to 5? If nothing fades, delete the VOL and REP rows and let
+the OFFs and their releases do it (move the hiss's OFF to bar 6).</p>
+
+<h3>The pad closes</h3>
+<p>Row 0A mirrors the opening: phrase 45 strikes F-3 with the cutoff at <code>70</code>, then
+<code>REP FC</code> (minus one step a row) and <code>RTO 10</code> close it over six bars; phrase 46 sends an
+OFF in bar 7 with <code>REP 00</code>, and the pad's 3.7 s release ends it. The bank stays on Fmaj9: the
+song lets go of home, not the Lydian chord.</p>
+<m8-phrase phrase="45" compact></m8-phrase>
+
+<h3>The theme varies, and climbs</h3>
+<p>In row 07 the theme adds a turn, B5 A5, before the long B (phrase 67), and ends climbing A5 to C6
+(phrase 68). C6 over G/F is the eleventh of G; held into row 08 it becomes the seventh of Dm11, and the
+counter-line, an octave up, comes in under it on beat 3.</p>
+<m8-phrase phrase="68" compact></m8-phrase>
+<p class="unverified">Chain TSP on the lead. <b>Report back:</b> does row 08 sound an octave above row 06?
+(Instrument 07 has TRANSP. ON.)</p>
+
+<div class="tip choice" data-choice="po-row08-ending"><span class="label book-only">Draft choice.</span>Row 08's
+octave-up counter-line ends on G6, so the theme's return in row 09 starts a seventh below it, on A5, instead
+of a step above. Kept as the plan has it. The alternative is <code>00</code> in chain 63's TSP on its seventh
+row, so the line ends on G5.</div>
+
+<h2>The end: HOP FF</h2>
+<p>The earlier songs loop: after their last row the empty row sends every track back to row 00. This one
+stops. In a phrase, <code>HOP FF</code> "stops playback of the current track" (manual p. 77). So every track's
+chain in row 0B ends with phrase <code>FC</code>: empty, with <code>HOP FF</code> on row F. Track 1 gets chain
+16 (chain 14 plays in row 03 too, and must not stop there), track 8 chain 81, and tracks 2 to 7 chain FD.</p>
+<m8-phrase phrase="FC" compact></m8-phrase>
+<m8-chain chain="FD" compact></m8-chain>
+<p class="unverified">How the song ends. <b>Report back:</b> after row 0B, does anything start again? Does the
+transport stop by itself once all eight tracks have stopped, or does the play position run on in silence?
+And does the hiss's release, from its OFF in bar 7, finish before track 1 stops? If the stop cuts it, move
+phrase 17 one bar earlier in chain 16.</p>
+
+<p class="unverified">That a strike at the top of every song row is inaudible (pad, sky, dust, hiss and bass).
+<b>Report back:</b> listen across the boundary from row 01 to 02: does any held part bump? If one does, take its
+strike out where its note doesn't change: the pad's phrase 40 keeps only its <code>CRD 00</code>; the dust and
+hiss get FE chains after their first row. Playback started from a middle row then begins without them.</p>
+
+<p class="demo-note app-only">The demo plays the arrangement, the chances and the bells' table. It doesn't play
+REP, RTO, VOL or HOP FF: the pad's filter doesn't sweep, nothing fades, and after row 0B it loops back to
+row 00.</p>
+
+<p>Next: <a href="page:polar-orbit-10">step 10, Live mode and the mix</a>.</p>
+</main>
+</body>
+</html>

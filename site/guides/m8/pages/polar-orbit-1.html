@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Orbit 1: the plan and the setup</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+<m8-player src="../songs/polar-orbit.json" step="9" label="Preview: the whole pass on plain tones; the dust and hiss are silent"></m8-player>
+
+<p class="kicker">Polar Orbit · step 1 of 10</p>
+<h1>The plan and the setup</h1>
+
+<p>Polar Orbit is a slow ambient song, 78 BPM in F, that builds one layer at a time and then takes
+them away again. It is the first song in this guide with no samples at all: every sound, the hiss and
+the crackle included, is synthesized on the M8. Its other new idea is controlled randomness: loops of
+different lengths drifting against each other, and notes that play on a chance.</p>
+
+<h2>The story: a satellite pass</h2>
+<p>A weather satellite crossing the sky on a clear night. You stand in a field with an old radio.
+First there is only the air and the hiss of the set. Then, faintly, the satellite's beeps as it
+clears the horizon; its data ticking in; the signal strengthening until it's directly overhead and
+everything is there at once, warm and a little wobbly. Then it sinks toward the other horizon and the
+sounds drop out one by one, until the hiss is all that's left. Calm, curious, a little nostalgic.</p>
+<p>For the feel: Boards of Canada, <i>Music Has the Right to Children</i> and <i>Geogaddi</i> (warm
+detuned chords, everything on a slow wobble); Autechre's <i>Amber</i> (a soft machine rhythm, small
+clicks that never quite repeat); Brian Eno's <i>Music for Airports</i> (loops of different lengths
+that line up differently each time).</p>
+
+<h2>No samples</h2>
+<p>Low Tide recorded a field sound, Faded Polaroid resampled its own loop, Overpass rendered chords and
+your voice. Here the Sampler stays empty. The textures come from the Macrosynth's noise models
+(GRANULAR CLOUD for the sky, PARTICLE NOISE for the crackle, FILTERED NOISE for the hiss), the drums
+from a sine wave and a burst of noise, and the space from the delay and reverb.</p>
+
+<h2>How it's built: one layer a step</h2>
+<p>Each step adds one part to a two-row workbench: row 00 is the A section, row 01 the B section,
+and the song plays them in turn. Step 9 then lays out the whole pass.</p>
+<table class="values">
+  <thead><tr><th>Step</th><th>Adds</th><th>New on the M8</th></tr></thead>
+  <tbody>
+    <tr><td>2</td><td>The sky: the pad</td><td>a five-note stack of fifths; a filter sweep written into a phrase (REP, RTO)</td></tr>
+    <tr><td>3</td><td>The ground: the bass</td><td>one chord renamed four ways by the bass</td></tr>
+    <tr><td>4</td><td>Air and dust</td><td>textures without samples</td></tr>
+    <tr><td>5</td><td>The signal: bells</td><td>a 7-note table stepped once per note (TIC 00); chance (CHA); a random seed (SED)</td></tr>
+    <tr><td>6</td><td>Telemetry: ticks</td><td>a random value on every hit (RNL); hits nudged off the grid (MTT)</td></tr>
+    <tr><td>7</td><td>The pulse: kick and rim</td><td>drums from a sine and noise</td></tr>
+    <tr><td>8</td><td>The theme: the lead</td><td>a melody built around one color note</td></tr>
+    <tr><td>9</td><td>The build</td><td>arranging a slow additive build; ending the song with HOP FF</td></tr>
+    <tr><td>10</td><td>Live mode and the mix</td><td>performing the pass yourself, track by track</td></tr>
+  </tbody>
+</table>
+
+<h2>Where it's going</h2>
+<p>Twelve song rows of eight bars, about five minutes. A is F Lydian (the pad breathes, the bass
+holds F); B is plain F major (the pad holds still, the bass moves).</p>
+<table class="values">
+  <thead><tr><th>Row</th><th>Section</th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td>00</td><td>Horizon</td><td>Hiss, sky and dust; the pad fades in under a closed filter that opens over six bars</td></tr>
+    <tr><td>01</td><td>Signal found</td><td>The first bells, sparse</td></tr>
+    <tr><td>02</td><td>The ground</td><td>The bass: a held F</td></tr>
+    <tr><td>03</td><td>Data</td><td>Sparse ticks; fuller bells; the hiss fades out</td></tr>
+    <tr><td>04</td><td>Pulse</td><td>A soft kick; ticks on; bells full</td></tr>
+    <tr><td>05</td><td>The theme</td><td>The lead enters</td></tr>
+    <tr><td>06</td><td>Overhead: the pass</td><td>B: the bass walks under a frozen chord; a rim on beat 3; the counter-line</td></tr>
+    <tr><td>07</td><td>Zenith</td><td>A again, everything; the theme varied</td></tr>
+    <tr><td>08</td><td>The pass again</td><td>B, the counter-line an octave up</td></tr>
+    <tr><td>09</td><td>Losing signal</td><td>The drums go and the hiss returns; ticks and bells thin; half the theme</td></tr>
+    <tr><td>0A</td><td>Setting</td><td>The last bells and the last F; the pad's filter closes</td></tr>
+    <tr><td>0B</td><td>Hiss</td><td>The sky and the dust let go; the hiss fades last; the song stops</td></tr>
+  </tbody>
+</table>
+
+<h2>The tracks</h2>
+<table class="values">
+  <thead><tr><th>Track</th><th>Part</th><th>Instrument</th><th>Step</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Kick and rim; the hiss where they rest</td><td>00 WALL KICK, Wavsynth; 01 DUST RIM and 0A HISS, Macrosynth FILTERED NOISE</td><td>7; 4</td></tr>
+    <tr><td>2</td><td>Ticks</td><td>02 TELEMETRY, Macrosynth DIGITAL MOD; 03 GEIGER, CLOCKED NOISE</td><td>6</td></tr>
+    <tr><td>3</td><td>Bass</td><td>04 GROUND, FM synth</td><td>3</td></tr>
+    <tr><td>4</td><td>Pad</td><td>05 SKY PAD, Hypersynth</td><td>2</td></tr>
+    <tr><td>5</td><td>Bells</td><td>06 SIGNAL, FM synth, with table 06</td><td>5</td></tr>
+    <tr><td>6</td><td>Lead</td><td>07 WHISTLE, Wavsynth</td><td>8</td></tr>
+    <tr><td>7</td><td>Sky</td><td>08 AIR, Macrosynth GRANULAR CLOUD</td><td>4</td></tr>
+    <tr><td>8</td><td>Dust</td><td>09 DUST, Macrosynth PARTICLE NOISE</td><td>4</td></tr>
+  </tbody>
+</table>
+<p>Track 1 carries two parts: the hiss plays only in rows 00 to 03 and 09 to 0B, exactly where the drums
+rest. Step 4 explains why, and it is a choice you can undo.</p>
+
+<div class="tip choice" data-choice="numbering"><span class="label book-only">Draft choice.</span>The
+track, chain and phrase numbers are these pages' own. Any free numbers work, as long as you use them
+consistently.</div>
+
+<h2>Set up the song</h2>
+<ol class="do">
+  <li>Save whatever you're working on. Project view: <b>NEW</b>.</li>
+  <li><b>TEMPO</b> <code>078</code>. <b>NAME</b> POLARORBIT, <b>SAVE</b>.</li>
+  <li>Leave <b>SCALE</b> alone: the A section uses B natural and the B section B♭, and a scale would
+  bend one of them.</li>
+  <li>Leave <b>GROOVE</b> on 00. The song runs straight; the off-grid feel comes from MTT in step 6.</li>
+</ol>
+
+<h2>Before you start</h2>
+<ul>
+  <li>Free slots: instruments 00 to 0A, table 06, and EQ slots 05 and 06.</li>
+  <li><b>Headphones.</b> It's a quiet headphones record, and the bass's low F (44 Hz) sits at the
+  edge of what the JBL monitors play.</li>
+</ul>
+
+<p>Next: <a href="page:polar-orbit-2">step 2, the sky</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telemetry ticks</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+
+<m8-player src="../patches/telemetry-ticks.json" label="The ticks as plain clicks"></m8-player>
+
+<p class="kicker">Patch card · Macrosynth · texture · randomness</p>
+<h1>Telemetry ticks</h1>
+
+<p>Tiny digital chirps, a modem down a long hallway, each one sending a different random byte; and a
+grainy Geiger click between them. Polar Orbit's ticks (<a href="page:polar-orbit-6">step 6</a>).</p>
+
+<p class="demo-note app-only">The demo plays each hit as a plain click where it lands; CHA and SED it follows,
+RNL, MTT and RET it doesn't.</p>
+
+<h2>02 TELEMETRY: DIGITAL MOD</h2>
+<m8-instrument inst="02"></m8-instrument>
+<ul>
+  <li><b>SHAPE 2E DIGITAL MOD</b>: a telecom signal. The note is the carrier, TIMBRE the bit rate, COLOR the
+  byte sent (manual p. 87).</li>
+  <li><b>COLOR 80</b> with <code>COL 00</code> and <code>RNL FF</code> on every hit: COL is relative and reset by
+  each note, and RNL randomizes it over the full range. A different byte each hit.</li>
+  <li><b>DEC 02</b>: a 64 ms chirp. <b>HIGHPASS 50, DRY 68</b>: thin and very quiet.</li>
+</ul>
+
+<h2>03 GEIGER: CLOCKED NOISE</h2>
+<m8-instrument inst="03"></m8-instrument>
+<p>Coarse random steps for 32 ms, dulled: a click with grain in it, panned opposite the chirps.</p>
+
+<h2>Play it</h2>
+<m8-phrase phrase="22"></m8-phrase>
+<p>Notes F-7, G-7 and A-7 on the chirps; chances (<code>CHA</code>), small nudges late (<code>MTT 02</code>,
+<code>03</code>), and once every fourth bar a little roll (<code>RET 43</code>).</p>
+
+<h2>Try</h2>
+<ul>
+  <li>TIMBRE at <code>C0</code>: a fax.</li>
+  <li><code>SED</code> on row 0 of the chain's first phrase: the same packet every time.</li>
+</ul>
+
+<p class="unverified">Not yet tried on an M8: the SHAPE numbers (pick by name), COL on DIGITAL MOD, and
+whether RNL in FX2 randomizes FX1.</p>
+</main>
+</body>
+</html>

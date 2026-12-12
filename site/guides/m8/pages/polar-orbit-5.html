@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Orbit 5: the signal</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+<m8-player src="../songs/polar-orbit.json" step="5" focus="5" label="The bells alone: a seven-note tune in a rhythm of chances"></m8-player>
+
+<p class="kicker">Polar Orbit · step 5 of 10</p>
+<h1>The signal</h1>
+
+<p>The satellite's beeps: a small glass bell playing a seven-note tune that never lines up with the bar
+the same way twice. This is the song's generative heart, and it rests on a split. The <b>phrase</b> says
+<b>when</b> a bell rings: eighth-note slots, some of them on a chance. The bell's own <b>table</b> says
+<b>which note</b>: it moves one row each time the bell rings. Every bell in the phrase is the same
+<code>G-5</code>.</p>
+
+<m8-roll tracks="5"></m8-roll>
+<m8-table table="06"></m8-table>
+
+<div class="listen"><span class="label book-only">Listen for</span>The tune: A5 E6 D6 A5 G5 D6 F6, round
+and round. Count seven, then it starts again. Some bells drop out, yet the tune never changes order: a
+dropped bell doesn't move the table, so the next one plays the note that was skipped. And the tune starts
+in a different place in every bar.</div>
+
+<h2>One note per ring: TIC 00</h2>
+<p><b>TBL. TIC</b> sets how many ticks each table row lasts. <code>00</code> is special: it "increments
+table row each time the instrument is triggered" (manual p. 31). Overpass used it for three kinds of
+stab; here it carries a melody. The table transposes the phrase's G-5:</p>
+<table class="values">
+  <thead><tr><th>Table row</th><th>N</th><th>Sounds</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td><code>02</code></td><td>A5</td></tr>
+    <tr><td>1</td><td><code>09</code></td><td>E6</td></tr>
+    <tr><td>2</td><td><code>07</code></td><td>D6</td></tr>
+    <tr><td>3</td><td><code>02</code></td><td>A5</td></tr>
+    <tr><td>4</td><td><code>00</code></td><td>G5</td></tr>
+    <tr><td>5</td><td><code>07</code></td><td>D6</td></tr>
+    <tr><td>6</td><td><code>0A</code>, and <code>HOP 00</code> in FX1</td><td>F6, then back to row 0</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>Every note is from <b>D E F G A</b>, which fits every chord in the song: over G/F the E is a color
+  tone, over Fmaj9 the D is, and nothing clashes.</li>
+  <li>V is <code>7F</code> on every row: full. The phrase's velocity and the chances do the dynamics.</li>
+  <li><b>HOP 00 shares row 6</b> with the F6, as Overpass's stab table does: row 6 plays, then the next ring
+  goes back to row 0. <code>HOP 00</code> means "row 0, for good".</li>
+</ul>
+
+<h2>Seven against six: polymeter</h2>
+<p>The full rows ring six eighth-note slots a bar, and the tune has seven notes. So each bar the tune
+starts one note further back in its cycle. If every bell rang, the first bell of each bar of chain 53
+would be:</p>
+<table class="values">
+  <thead><tr><th>Bar</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+  <tbody>
+    <tr><td>First bell</td><td>A5</td><td>F6</td><td>D6</td><td>G5</td><td>A5</td><td>D6</td><td>E6</td><td>A5</td></tr>
+  </tbody>
+</table>
+<p>The same tune, landing differently on the bar every time: Eno's <i>Music for Airports</i> trick, loops
+of lengths that don't divide into each other. The chances add to it: each dropped bell shifts everything
+after it by one slot.</p>
+
+<h2>Chances: CHA</h2>
+<p><code>CHA XY</code> sets the chance of what's to its left (X) and to its right (Y), from 0, never, to F,
+always (manual p. 76). With CHA in FX1, X is the note's chance. <code>CHA BF</code> rings most of the
+time; <code>CHA 8F</code> about half the time.</p>
+<m8-phrase phrase="58"></m8-phrase>
+<m8-phrase phrase="56" compact></m8-phrase>
+<ul>
+  <li>Six of the eight eighth-note slots in a bar, one or two on a chance. Never all eight: each bell cuts
+  the last one's tail, and the gaps are where the tail and the echoes ring.</li>
+  <li>Phrases 55 to 58 are the full bars; 53 and 54, four bells a bar, are the fuller rows of the build.</li>
+</ul>
+
+<h2>The same random, or a new one: SED</h2>
+<p><code>SED XX</code> "sets the random seed for the current track. This will reset all random values to
+a specific state" (manual p. 78). After a SED the chances come out the same way every time: the dropouts
+are random-sounding, but repeatable. Leave SED out and every pass is new.</p>
+<ul>
+  <li>Phrase <code>58</code> is phrase 55 with <code>SED 07</code> beside its first bell. It opens chain
+  53, so the bells' rhythm repeats exactly every time the row comes round, dropouts and all.</li>
+  <li>The table isn't reset, though. It carries on from wherever it stopped, so the same rhythm comes back
+  with the tune sliding through it in a new place.</li>
+  <li>Step 9 also puts <code>THO 00</code> on the song's first bell: THO jumps the table to a row (manual
+  p. 79), so the signal always arrives starting on A5, even when playback starts further down the song.</li>
+</ul>
+
+<p class="unverified">Whether "not seeded" rows after a SED really vary. Chain 52 (row 01) has no SED of its
+own, but the manual says a SED resets the track's random state, so read literally, row 01 follows row 00's
+seed and repeats too. The demo plays it that way. <b>Report back:</b> does row 01's rhythm change from
+pass to pass, or repeat? If it repeats, the way to hear a new pattern every time is to take the SED out
+of phrase 58.</p>
+<p class="unverified">That SED repeats CHA. "All random values" suggests yes. <b>Report back:</b> is row 00's
+bell rhythm identical on every pass?</p>
+
+<h2>The bell: 06 SIGNAL</h2>
+<p>A new FM bell, glassy and a little inharmonic: a toy glockenspiel heard over a shortwave radio. Quick
+strike, a bar-long fade.</p>
+<m8-instrument inst="06" show="params ops"></m8-instrument>
+<ul>
+  <li><b>TBL. TIC 00</b>: the table steps per ring. <b>EQ 06</b>: the radio band, set in step 10.</li>
+  <li><b>A: ratio 3.50, level 70, MOD slot <code>1 LEV</code></b>: a modulator at a non-whole ratio puts its
+  sidebands between the harmonics, the clang of struck metal. Its level follows MOD1 and dies in a
+  sixteenth.</li>
+  <li><b>B: 1.00, C0</b>: the pure sine tone that's left once the clang has gone.</li>
+  <li><b>C: level 00</b>, so <b>D</b> plays a plain sine at <b>ratio 2.76</b>: a real glockenspiel bar's second
+  partial sits near 2.76 times the first, not 3. That's the slightly-off ring. Its level follows MOD2.</li>
+  <li><b>DEL 58</b>: the delay is part of the instrument. Its dotted-eighth echoes (step 10) fill the slots
+  the chances leave empty.</li>
+</ul>
+<m8-instrument inst="06" show="mods"></m8-instrument>
+<ul>
+  <li><b>MOD 1, AHD on VOLUME, DEC 60</b>: a one-bar fade, heard wherever the next bell leaves room.</li>
+  <li><b>MOD 2, AHD on MOD1, DEC 06</b>: the clang, from full to nothing in a sixteenth.</li>
+  <li><b>MOD 3, AHD on MOD2, AMT C0, DEC 30</b>: the inharmonic partial fades over half a bar.</li>
+  <li><b>MOD 4, LFO on PITCH, AMT 01, FREQ 20</b>: the shortwave drift, two bars a cycle.</li>
+</ul>
+
+<h2>Enter it</h2>
+<ol class="do">
+  <li>Instrument <code>06</code>: TYPE FMSYNTH, the settings above, <b>TBL. TIC <code>00</code></b>.</li>
+  <li>Highlight the instrument number and <kbd>SHIFT</kbd>+<kbd>RIGHT</kbd> to its table, table 06. Type rows
+  0 to 6 as above; <code>HOP 00</code> goes in row 6's FX1.</li>
+  <li>Phrases <code>53</code> to <code>58</code>: every bell <code>G-5</code>, instrument <code>06</code>, with
+  the velocities and CHA values shown. <code>SED 07</code> sits in FX1 of phrase 58's first row, beside its
+  bell.</li>
+  <li>Chain <code>53</code>, the full bells: <code>58 56 57 56 55 56 57 56</code>. Chain <code>52</code>, the
+  fuller bells: <code>53 54</code> four times.</li>
+  <li>Song view, track 5: row 00 chain <code>53</code>, row 01 chain <code>52</code>.</li>
+</ol>
+<m8-chain chain="53" compact></m8-chain>
+<m8-chain chain="52" compact></m8-chain>
+<m8-phrase phrase="53" compact></m8-phrase>
+
+<p class="unverified">The HOP and TIC 00, which the whole idea depends on. Count the rings of one cycle:
+A5 E6 D6 A5 G5 D6 F6, then A5 again. <b>Report back:</b> seven, six or eight? Six (F6 never rings): the HOP acts
+before its row's note, so move <code>HOP 00</code> to row 7 on its own. Eight (an extra G5 before A5): a HOP row
+takes a ring; put it back on row 6.</p>
+<p class="unverified">That a bell CHA skips leaves the table where it was. <b>Report back:</b> does the tune
+keep its order however many bells drop out?</p>
+<p class="unverified">The FM routing and ratios, as in the Glass keys: MOD 2's DEST <code>MOD1</code> reaching
+A through its <code>1 LEV</code> slot, and whether RATIO takes <code>3.50</code> and <code>2.76</code>.
+<b>Report back:</b> does the clang die within a sixteenth, and what steps does RATIO take? If only halves,
+use <code>2.50</code> or <code>3.00</code> for D.</p>
+
+<p class="demo-note app-only">The demo plays this the way the M8 should: the table steps once per bell that
+rings, a chance bell is skipped without moving it, and after a SED the chances repeat. Press Play and watch
+the table's cursor. The roll draws the tune as if every bell rang. The bell itself is a plain tone.</p>
+
+<h2>Things to try</h2>
+<ul>
+  <li>Take the SED out of phrase 58: a new rhythm every pass, the same tune.</li>
+  <li>An eighth row in the table (row 7, N <code>02</code>, with the HOP moved there): eight notes against
+  six bells a bar come back to the same alignment every four bars instead of every seven.</li>
+  <li><code>CHA 4F</code> on every bell: the signal breaking up.</li>
+</ul>
+
+<p>The bell and its table are the <a href="page:signal-bell">Signal bell</a> card; tables in general are on
+the <a href="page:tables">Tables</a> page.
+Next: <a href="page:polar-orbit-6">step 6, telemetry</a>.</p>
+</main>
+</body>
+</html>

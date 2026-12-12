@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whistle lead</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+
+<m8-player src="../patches/whistle-lead.json" focus="6" label="The theme, then the counter-line, over the pad"></m8-player>
+
+<p class="kicker">Patch card · Wavsynth · lead</p>
+<h1>Whistle lead</h1>
+
+<p>A soft, slightly wonky flute-whistle, the classic Boards of Canada lead: a triangle with a strong slow
+wow, a touch of drive, and a vibrato that only arrives once a note has been held for two beats. Polar
+Orbit's lead (<a href="page:polar-orbit-8">step 8</a>).</p>
+
+<p class="demo-note app-only">The browser plays the notes and slides on a plain tone; the wow and vibrato are
+your M8's.</p>
+
+<m8-instrument inst="07"></m8-instrument>
+
+<h2>Why these values</h2>
+<ul>
+  <li><b>TRIANGLE, WARP 10</b>: hollow and flute-like, pushed a little to one side for a breathy edge.</li>
+  <li><b>AMP 18, LIM POST:AD</b>: gain clipped softly after the filter, warmth without brightness.</li>
+  <li><b>MOD 2, LFO on PITCH, AMT 03, FREQ 0A</b>: the strong wow, a cycle every 1.9 s at 78 BPM.</li>
+  <li><b>MOD 3, AHD on MOD AMT, ATK 30</b>, scaling <b>MOD 4</b>, the vibrato (one cycle a step, RETRIG): no
+  vibrato on a quarter note, full after a half note.</li>
+</ul>
+
+<h2>Play it</h2>
+<m8-roll tracks="6,4"></m8-roll>
+<p>The theme falls A G E, then slides up a sixth to the Lydian B5 and holds it; the counter-line follows the
+bass from above in long notes.</p>
+
+<h2>Try</h2>
+<ul>
+  <li>WARP <code>30</code>: an ocarina.</li>
+  <li>MOD 2's AMT at <code>06</code>: a cassette left in a hot car.</li>
+</ul>
+
+<p class="unverified">Not yet tried on an M8: MOD AMT as the vibrato's fade-in (the fallback is a PVB table, as
+the Polaroid lead's), and the ADSR targets.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ground bass</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+
+<m8-player src="../patches/ground-bass.json" label="The B line under the frozen stack"></m8-player>
+
+<p class="kicker">Patch card · FM synth · bass</p>
+<h1>Ground bass</h1>
+
+<p>A round, warm near-sine bass with a soft felt attack and no buzz, built to be heard on small speakers:
+its own quiet octave rides inside the patch. Polar Orbit's bass (<a href="page:polar-orbit-3">step 3</a>).
+The <a href="page:fm-sub">FM sub</a> uses FM for a knock; this one uses it for warmth.</p>
+
+<p class="demo-note app-only">The browser plays the notes and the envelope on a plain tone; the FM is your M8's.</p>
+
+<m8-instrument inst="04" show="params ops"></m8-instrument>
+
+<h2>Why these values</h2>
+<ul>
+  <li><b>ALGO 07</b>: two pairs. <b>A at 1.00, level 28, into B</b>: a low-level modulator at the note's own
+  frequency adds the second and third harmonics smoothly: a sine with a little warmth.</li>
+  <li><b>C off, D at ratio 2.00, level 38</b>: a quiet octave. The low F (44 Hz) is near the bottom of what
+  monitors play; the ear hears it from its harmonics.</li>
+  <li><b>CUTOFF 40</b>: only the low harmonics. <b>PAN 80, DRY C8</b>: center, mono, nearly dry.</li>
+</ul>
+<m8-instrument inst="04" show="mods"></m8-instrument>
+<m8-envelope inst="04" mod="1"></m8-envelope>
+<ul>
+  <li><b>MOD 1, ADSR</b>: about 0.04 s in, a slow sag to SUS C0, about 0.8 s out, by the help line.</li>
+  <li><b>MOD 2, AHD on CUTOFF, DEC 10</b>: a soft puff at the front of each note, felt on a restrike.</li>
+  <li><b>MOD 3, LFO on PITCH</b>: a tiny two-bar wow. <b>MOD 4</b>: a trig envelope that ducks it under the
+  kick on track 1.</li>
+</ul>
+
+<h2>Play it</h2>
+<m8-roll tracks="3,4"></m8-roll>
+<m8-progression list></m8-progression>
+<p>D2, B♭1, F1, C2, two bars each, under one held pad chord: Dm11, B♭maj13♯11, Fmaj9, C6 add 4.</p>
+
+<h2>Try</h2>
+<ul>
+  <li>A's level at <code>50</code>: rounder becomes woody.</li>
+  <li>D's level at <code>00</code>: the pure low F, for headphones only.</li>
+</ul>
+
+<p class="unverified">Not yet tried on an M8: whether F1 reads on monitors through D's octave, and the ADSR
+targets.</p>
+</main>
+</body>
+</html>

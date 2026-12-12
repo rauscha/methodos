@@ -98,7 +98,8 @@ m8-player {
 .m8-play[aria-pressed="true"] { background: var(--m8-ink); color: var(--m8-paper); }
 .m8-mute[aria-pressed="true"] { border-style: dashed; color: var(--m8-mid); text-decoration: line-through; }
 .m8-where { font-family: var(--m8-mono); color: var(--m8-ink-2); flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.m8-mutes { display: flex; gap: 6px; flex-shrink: 0; }
+/* Many mute buttons wrap onto a second line rather than push the page sideways. */
+.m8-mutes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex-shrink: 1; min-width: 0; }
 
 /* ---- panels */
 
@@ -189,3 +190,8 @@ html.book .app-only { display: none; }
 /* The player strip is live-only; hidden, it also stays out of the screen pictures it would
    otherwise overlap (it is sticky). */
 html.book m8-player { display: none; }
+
+/* A small staff picture drawn inline (whole notes on a grand staff). currentColor follows the ink. */
+.staff-fig { margin: 16px 0; }
+.staff-fig svg { display: block; }
+.staff-fig figcaption { margin-top: 4px; }

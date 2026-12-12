@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal bell</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+
+<m8-player src="../patches/signal-bell.json" focus="5" label="The bells: one note in the phrase, seven from the table"></m8-player>
+
+<p class="kicker">Patch card · FM synth · bell · tables</p>
+<h1>Signal bell</h1>
+
+<p>A small glass bell, slightly inharmonic, like a toy glockenspiel heard over a shortwave radio, with
+its own table that plays a seven-note tune: every note in the phrase is the same G-5, and the table moves
+one row each time the bell rings (TIC 00). Polar Orbit's bells (<a href="page:polar-orbit-5">step 5</a>).
+A different bell from the Macrosynth <a href="page:struck-bell">Struck bell</a>.</p>
+
+<p class="demo-note app-only">The demo steps the table once per ring, skips the chance bells without moving
+it, and repeats its chances after a SED. The bell is a plain tone.</p>
+
+<m8-instrument inst="06" show="params ops"></m8-instrument>
+
+<h2>Why these values</h2>
+<ul>
+  <li><b>A at ratio 3.50 into B</b>: a modulator between the harmonics is the clang of struck metal; its level
+  follows MOD1, which an envelope pulls to nothing in a sixteenth.</li>
+  <li><b>D at ratio 2.76</b>, a plain sine: a glockenspiel bar's second partial sits near 2.76 times the
+  first. That's the slightly-off ring. It fades over half a bar.</li>
+  <li><b>TBL. TIC 00</b>: one table row per ring. <b>DEL 58</b>: the dotted-eighth echoes are part of the
+  sound.</li>
+</ul>
+<m8-instrument inst="06" show="mods"></m8-instrument>
+
+<h2>The table</h2>
+<m8-table table="06"></m8-table>
+<p>A5 E6 D6 A5 G5 D6 F6, then <code>HOP 00</code> (sharing row 6 with the F6) goes back to row 0. All from
+D E F G A, which fit every chord in the song. Seven notes against six rings a bar: the tune lands
+differently on the bar every time.</p>
+
+<h2>Play it</h2>
+<m8-roll tracks="5"></m8-roll>
+<m8-phrase phrase="58"></m8-phrase>
+
+<h2>Try</h2>
+<ul>
+  <li>Swap two rows of the table: a new tune with the same rhythm.</li>
+  <li>D's ratio at 3.00: a cleaner, more harmonic bell.</li>
+</ul>
+
+<p class="unverified">Not yet tried on an M8: whether a HOP sharing a row with a note lets that note ring
+first (count seven notes a cycle), the FM mod routing, and whether RATIO takes 2.76.</p>
+</main>
+</body>
+</html>

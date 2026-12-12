@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Orbit 4: air and dust</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+<m8-player src="../songs/polar-orbit.json" step="4" focus="7" label="The sky's held note up front, the pad and bass behind; the dust and hiss are silent here"></m8-player>
+
+<p class="kicker">Polar Orbit · step 4 of 10</p>
+<h1>Air and dust</h1>
+
+<p>Three quiet held notes that change the room: a cloud of tiny sine grains for the air, sparse pops
+for the radio's crackle, and a faint hiss under them. In Low Tide a field recording did this job. Here
+nothing is recorded: all three are Macrosynth noise models, and each plays one note for a whole row.</p>
+
+<div class="listen"><span class="label book-only">Listen for</span>Mute and unmute tracks 7, 8 and 1 on
+your M8 (<kbd>OPTION</kbd>+<kbd>SHIFT</kbd> on a track in the song view). Each one is barely there on its
+own; take all three away and the song moves from a night field into a studio.</div>
+
+<h2>The sky: 08 AIR, GRANULAR CLOUD</h2>
+<p>Track 7. A cloud of short, windowed sine grains: the note sets their pitch, TIMBRE how dense they
+are and how much they overlap, COLOR how far each grain's pitch strays (manual p. 87).</p>
+<m8-instrument inst="08"></m8-instrument>
+<ul>
+  <li><b>SHAPE 2C GRANULAR CLOUD.</b> TIMBRE <code>50</code>, middle density; COLOR <code>30</code>, a
+  little scatter: a shimmer around the note, not a cluster.</li>
+  <li><b>MFX 40, REV 80</b>: the chorus gives it its width and the largest reverb send in the song gives
+  it air. <b>EQ --</b>: none.</li>
+  <li><b>MOD 1, ADSR on VOLUME</b>: ATK <code>CB</code> (3.663 s, your reading) in; REL about <b>6 s</b> by the
+  help line, so the sky fades over two bars when it finally lets go in row 0B.</li>
+  <li><b>MOD 2, LFO on TIMBRE: AMT 30, FREQ FF.</b> FF is 255 steps, about 16 bars: the density swells and
+  thins once every 49 seconds, slower than anything else in the song.</li>
+</ul>
+<p><b>Notes:</b> <code>F-4</code> in the A section, the pad's root an octave up; <code>D-4</code> in the B
+section, the first bass note, which fits all four B chords. Phrase <code>70</code> (F-4) and
+<code>71</code> (D-4), one note on row 0, instrument <code>08</code>. Chains <code>70</code> and
+<code>71</code>: the phrase, then FE seven times.</p>
+
+<h2>The crackle: 09 DUST, PARTICLE NOISE</h2>
+<p>Track 8. Short decaying pings at random moments: TIMBRE sets how many, COLOR how much their
+pitch varies (manual p. 87). Sparse and gritty, they're the crackle of an old set.</p>
+<m8-instrument inst="09"></m8-instrument>
+<ul>
+  <li><b>TIMBRE 14</b>: sparse, a pop every so often, not rain. <b>COLOR C0</b>: each pop a different click,
+  never a tone. <b>DEGRADE 18</b>: grit, so pings become crackles. <b>CUTOFF D0</b>: an old speaker.</li>
+  <li><b>DRY 50</b>: a whisper. <b>REV 18</b>: in the room, not on the record.</li>
+  <li><b>MOD 2, LFO on TIMBRE, OSC DRUNK, AMT 10, FREQ 40</b>: the DRUNK shape wanders at random
+  (manual p. 28), so some stretches are almost silent and some busier, like a real set.</li>
+</ul>
+<p><b>Note:</b> <code>C-8</code>, held. Phrase <code>80</code>; chain <code>80</code>: 80, then FE seven times.</p>
+
+<h2>The hiss: 0A HISS, FILTERED NOISE</h2>
+<p>White noise through a filter, DRY <code>30</code>, barely there. One track can't play the pops and a
+hiss at once (a track plays one instrument at a time, manual p. 12), and PARTICLE NOISE has silence
+between its pops. So the hiss gets a track of its own, and track 1 is free: the drums only play in rows 04
+to 08, where the full mix would cover a hiss anyway.</p>
+<m8-instrument inst="0A"></m8-instrument>
+<ul>
+  <li><b>TIMBRE 00</b>: no resonance, hiss rather than a whistle. <b>COLOR C0</b>: mostly the high-pass
+  output. <b>CUTOFF B8</b>: an old set's hiss, not tape fizz.</li>
+  <li><b>MOD 2, LFO on CUTOFF, OSC DRUNK</b>: it drifts like a radio slightly off the station.</li>
+</ul>
+<p><b>Note:</b> <code>C-7</code>; higher is thinner. Phrase <code>15</code>, chain <code>13</code>: 15, then FE
+seven times.</p>
+
+<div class="tip choice" data-choice="po-hiss-track-1"><span class="label book-only">Draft choice.</span>The
+hiss plays on track 1 in rows 00 to 03 and 09 to 0B, and fades out and back in around the drums (step 9).
+Without it the dust is pops only, and the reverb tail is the only bed. Also yours to set: how long its
+fades are.</div>
+
+<h2>Enter it</h2>
+<ol class="do">
+  <li>Instruments <code>08</code>, <code>09</code>, <code>0A</code>: TYPE MACROSYN, then the settings above.
+  The SHAPE list names each model; pick by name.</li>
+  <li>Phrases <code>70</code>, <code>71</code>, <code>80</code>, <code>15</code>: one note on row 0 each, with
+  its instrument. Velocity <code>60</code>.</li>
+  <li>Song view. Row 00: track 7 chain <code>70</code>, track 8 chain <code>80</code>, track 1 chain
+  <code>13</code>. Row 01: track 7 chain <code>71</code>, track 8 <code>80</code>, track 1 <code>13</code>.</li>
+</ol>
+<m8-phrase phrase="70,71,80,15"></m8-phrase>
+<m8-chain chain="70" compact></m8-chain>
+<m8-song></m8-song>
+<p>Each is struck again at the top of every song row, like the pad. Since 6.6 a strike on the same
+instrument picks the envelope up where it is, so a held texture shouldn't bump (step 9 asks you to
+check).</p>
+
+<p class="unverified">The Macrosynth SHAPE numbers. These pages count them in the order of the manual's
+model list: <code>29</code> FILTERED NOISE, <code>2B</code> CLOCKED NOISE, <code>2C</code> GRANULAR CLOUD,
+<code>2D</code> PARTICLE NOISE, <code>2E</code> DIGITAL MOD. <b>Report back:</b> what does SHAPE read at
+2C and 2D?</p>
+<p class="unverified">Whether the grains shimmer at F4. <b>Report back:</b> do they shimmer or murmur? If
+they murmur, raise the note an octave again.</p>
+<p class="unverified">The dust. Is TIMBRE <code>14</code> single pops or a fizz? Lower it until you hear
+single pops. Does <code>C-8</code> exist? If not, use the highest note offered. <b>Report back:</b> both.</p>
+<p class="unverified">The hiss level: DRY <code>30</code> should be audible alone in row 0B and gone under the
+full mix. <b>Report back:</b> is it?</p>
+
+<p class="demo-note app-only">The demo plays the sky as a plain held tone (its grains are the M8's). The
+dust and hiss are noise, which a plain tone would only misrepresent, so they're silent here: the
+panels show what to type.</p>
+
+<h2>Things to try</h2>
+<ul>
+  <li>The sky's COLOR at <code>80</code>: the grains scatter into a cluster, a starfield instead of a sky.</li>
+  <li>The dust's TIMBRE at <code>40</code>: rain on the roof.</li>
+</ul>
+
+<p>The three are on the <a href="page:air-and-dust">Air and dust</a> card.
+Next: <a href="page:polar-orbit-5">step 5, the signal</a>.</p>
+</main>
+</body>
+</html>

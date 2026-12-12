@@ -1,4 +1,4 @@
-"""Instrument settings for Faded Polaroid (FP) and Overpass (OP), in the shape songs/<id>.json uses.
+"""Instrument settings for Faded Polaroid (FP), Overpass (OP) and Polar Orbit (PO), in the shape songs/<id>.json uses.
 
 DRAFT, 2026-10-29: the third sheet in the relay (plan, parts, settings, pages). The prose that
 explains every value, and which ones are unverified, is in docs/songs/faded-polaroid-instruments.md
@@ -242,22 +242,136 @@ OP_MIX = {
            "07": [["LOW", "LOWCUT, about 200 Hz, STEREO"]]},
 }
 
+# ======================================================================= Polar Orbit, 78 BPM
+# DRAFT, 2026-12-11: from docs/songs/polar-orbit-instruments.md (with the central agent's changes at
+# its top). No Sampler anywhere. Noise textures are silent in the browser demo (a plain tone would
+# only misrepresent them); the ticks and the rim play as plain drums, so their timing is heard.
+def adsr_s(slot, dest, atk, dec, sus, rel, step=None):
+    """An ADSR whose times are all targets in seconds (set by the help line)."""
+    m = {"slot": slot, "type": "ADSR ENV", "dest": dest,
+         "p": {"AMT": "FF", "ATK": f"→{atk:g}s", "DEC": f"→{dec:g}s" if dec else "00", "SUS": sus, "REL": f"→{rel:g}s"},
+         "sec": {"ATK": atk, "REL": rel, **({"DEC": dec} if dec else {})}}
+    if step is not None:
+        m["step"] = step
+    return m
+
+
+def adsr_known(slot, dest, atk, rel, step=None):
+    """An ADSR with the two times his screen confirmed: C2 = 2.869 s, CB = 3.663 s."""
+    sec = {"C2": 2.869, "CB": 3.663}
+    m = {"slot": slot, "type": "ADSR ENV", "dest": dest,
+         "p": {"AMT": "FF", "ATK": atk, "DEC": "00", "SUS": "FF", "REL": rel},
+         "sec": {"ATK": sec[atk], "REL": sec[rel]}}
+    if step is not None:
+        m["step"] = step
+    return m
+
+
+def macro(shape, timbre, color, degrade="00", filt="LOWPASS", cutoff="FF", res="00"):
+    return [["SHAPE", shape], ["TIMBRE", timbre], ["COLOR", color], ["DEGRADE", degrade], ["REDUX", "00"],
+            ["FILTER", filt], ["CUTOFF", cutoff], ["RES", res], ["AMP", "00"], ["LIM", "CLIP"]]
+
+
+def fmhead(cutoff):
+    return [["ALGO", "07 [A>B]+[C>D]"], ["MOD1", "00"], ["MOD2", "00"], ["MOD3", "00"], ["MOD4", "00"],
+            ["FILTER", "LOWPASS"], ["CUTOFF", cutoff], ["RES", "00"], ["AMP", "00"], ["LIM", "CLIP"]]
+
+
+def op_(o, ratio, lev, mod="--"):
+    return {"op": o, "shape": "SIN", "ratio": ratio, "lev": lev, "fb": "00", "mod": [mod, "--"]}
+
+
+PO_INST = {
+    "05": {"type": "HYPERSYNTH", "name": "SKY PAD", "step": 2, "tone": "pad", "params": head(eq="05") + [
+        ["SHAPE", "SINE ORGAN"], ["SCALE", "00"], ["CHORD", "00"], ["SHIFT", "80"], ["SWARM", "06"], ["WIDTH", "E0"],
+        ["SUBOSC", "80"], ["FILTER", "LOWPASS"], ["CUTOFF", "70"], ["RES", "10"], ["AMP", "00"], ["LIM", "CLIP"]]
+        + mixer("C0", mfx="28", dl="08", rev="70"),
+        "banks": [{"bank": "00", "iv": ["00", "07", "0E", "10", "17"], "step": 2, "shape": "F3 C4 G4 A4 E5",
+                   "use": "Fmaj9 over F (and the frozen B stack)"},
+                  {"bank": "01", "iv": ["00", "06", "0E", "10", "15"], "step": 2, "shape": "F3 B3 G4 A4 D5",
+                   "use": "G/F, F Lydian: C4 to B3, E5 to D5"}],
+        "mods": [adsr_known(1, "VOLUME", "C2", "CB"), lfo(2, "CUTOFF", "SIN", "FREE", "28", "70"),
+                 lfo(3, "PITCH", "SIN", "FREE", "01", "18")]},
+    "04": {"type": "FMSYNTH", "name": "GROUND", "step": 3, "params": head() + fmhead("40") + mixer("C8", rev="08"),
+           "ops": [op_("A", "1.00", "28"), op_("B", "1.00", "C0"), op_("C", "1.00", "00"), op_("D", "2.00", "38")],
+           "mods": [adsr_s(1, "VOLUME", 0.04, 1.5, "C0", 0.8), ahd(2, "CUTOFF", "28", "01", "00", "10"),
+                    lfo(3, "PITCH", "SIN", "FREE", "01", "20"),
+                    {"slot": 4, "type": "TRIG ENV", "dest": "VOLUME", "step": 7,
+                     "p": {"AMT": "neg.", "ATK": "00", "HOLD": "02", "DEC": "0C", "SRC": "80"}, "amt": -0.25}]},
+    "08": {"type": "MACROSYN", "name": "AIR", "step": 4, "tone": "pad", "params": head() +
+           macro("2C GRANULAR CLOUD", "50", "30", cutoff="A0") + mixer("88", mfx="40", dl="10", rev="80"),
+           "mods": [adsr_s(1, "VOLUME", 3.663, 0, "FF", 6.0), lfo(2, "TIMBRE", "SIN", "FREE", "30", "FF")]},
+    "09": {"type": "MACROSYN", "name": "DUST", "step": 4, "demo": False, "params": head(transp="OFF") +
+           macro("2D PARTICLE NOISE", "14", "C0", degrade="18", cutoff="D0") + mixer("50", rev="18"),
+           "mods": [adsr_known(1, "VOLUME", "C2", "CB"), lfo(2, "TIMBRE", "DRUNK", "FREE", "10", "40")]},
+    "0A": {"type": "MACROSYN", "name": "HISS", "step": 4, "demo": False, "params": head(transp="OFF") +
+           macro("29 FILTERED NOISE", "00", "C0", cutoff="B8") + mixer("30", mfx="20"),
+           "mods": [adsr_known(1, "VOLUME", "C2", "CB"), lfo(2, "CUTOFF", "DRUNK", "FREE", "10", "40")]},
+    "06": {"type": "FMSYNTH", "name": "SIGNAL", "step": 5, "tone": "bell", "table": "06",
+           "params": head(tic="00", eq="06") + fmhead("C8") + mixer("90", mfx="10", dl="58", rev="50", pan="70"),
+           "ops": [op_("A", "3.50", "70", "1 LEV"), op_("B", "1.00", "C0"), op_("C", "1.00", "00"),
+                   op_("D", "2.76", "48", "2 LEV")],
+           "mods": [ahd(1, "VOLUME", "FF", "00", "00", "60"), ahd(2, "MOD1", "FF", "00", "00", "06"),
+                    ahd(3, "MOD2", "C0", "00", "00", "30"), lfo(4, "PITCH", "SIN", "FREE", "01", "20")]},
+    "02": {"type": "MACROSYN", "name": "TELEMETRY", "step": 6, "demo": "hat", "params": head(transp="OFF") +
+           macro("2E DIGITAL MOD", "60", "80", filt="HIGHPASS", cutoff="50") + mixer("68", dl="18", rev="40", pan="68"),
+           "mods": [ahd(1, "VOLUME", "FF", "00", "00", "02")]},
+    "03": {"type": "MACROSYN", "name": "GEIGER", "step": 6, "demo": "hat", "params": head(transp="OFF") +
+           macro("2B CLOCKED NOISE", "00", "30", cutoff="90") + mixer("60", rev="40", pan="98"),
+           "mods": [ahd(1, "VOLUME", "FF", "00", "00", "01")]},
+    "00": {"type": "WAVSYNTH", "name": "WALL KICK", "step": 7, "demo": "kick", "params": head(transp="OFF") + [
+        ["SHAPE", "SINE"], ["SIZE", "20"], ["MULT", "00"], ["WARP", "00"], ["SCAN", "00"],
+        ["FILTER", "LOWPASS"], ["CUTOFF", "60"], ["RES", "00"], ["AMP", "20"], ["LIM", "SIN"]] + mixer("D0"),
+        "mods": [adsr_s(1, "VOLUME", 0.004, 0.35, "00", 0.05), ahd(2, "PITCH", "60", "00", "00", "05")]},
+    "01": {"type": "MACROSYN", "name": "DUST RIM", "step": 7, "demo": "snare", "params": head(transp="OFF") +
+           macro("29 FILTERED NOISE", "40", "C0", degrade="10", cutoff="B0") + mixer("98", rev="38", pan="88"),
+           "mods": [ahd(1, "VOLUME", "FF", "00", "01", "06")]},
+    "07": {"type": "WAVSYNTH", "name": "WHISTLE", "step": 8, "tone": "soft", "params": head(eq="06") + [
+        ["SHAPE", "TRIANGLE"], ["SIZE", "20"], ["MULT", "00"], ["WARP", "10"], ["SCAN", "00"],
+        ["FILTER", "LOWPASS"], ["CUTOFF", "98"], ["RES", "10"], ["AMP", "18"], ["LIM", "POST:AD"]]
+        + mixer("A8", mfx="18", dl="40", rev="50", pan="90"),
+        "mods": [adsr_s(1, "VOLUME", 0.08, 0, "FF", 0.6), lfo(2, "PITCH", "SIN", "FREE", "03", "0A"),
+                 ahd(3, "MOD AMT", "FF", "30", "FF", "30"), lfo(4, "PITCH", "SIN", "RETRIG", "04", "01")]},
+}
+
+PO_TABLES = {
+    "06": {"step": 5, "about": "instrument 06's own table, TIC 00: one row per bell that rings, seven notes, then HOP 00 back to row 0",
+           "rows": {"0": trow("02", "7F"), "1": trow("09", "7F"), "2": trow("07", "7F"), "3": trow("02", "7F"),
+                    "4": trow("00", "7F"), "5": trow("07", "7F"), "6": trow("0A", "7F", "HOP 00")}},
+}
+
+PO_MIX = {
+    "step": 10,
+    "reverb": [["SIZE", "F0"], ["DECAY", "D8"], ["SHIMMER", "00"], ["MOD DEPTH", "40"], ["MOD FREQ", "20"],
+               ["WIDTH", "FF"], ["INPUT EQ", "LOW: LOWCUT about 250 Hz; HIGH: HI.CUT about 3 kHz"]],
+    "delay": [["TIME L:R", "0C 0C"], ["FEEDBACK", "70"], ["WIDTH", "FF"], ["REVERB SEND", "50"],
+              ["INPUT EQ", "LOW: LOWCUT about 400 Hz; HIGH: HI.CUT about 3.5 kHz"]],
+    "modfx": [["TYPE", "CHORUS"], ["MOD DEPTH", "40"], ["MOD FREQ", "10"], ["WIDTH", "FF"], ["REVERB SEND", "20"]],
+    "mixer": [["TRACKS 1-8", "unchanged (balance with each instrument's DRY)"], ["MX DE RE", "unchanged"],
+              ["DJF", "80"], ["OTT", "00"], ["LIM", "about 10"], ["EQ", "-- (flat)"]],
+    "eq": {"05": [["LOW", "LOWCUT, about 500 Hz, MODE SIDE"]],
+           "06": [["LOW", "LOWCUT, about 400 Hz, STEREO"], ["HIGH", "HI.CUT, about 7 kHz, STEREO"]]},
+}
+
 SONGS = {
     "faded-polaroid": {"instruments": FP_INST, "tables": FP_TABLES, "grooves": FP_GROOVES, "mix": FP_MIX},
     "overpass": {"instruments": OP_INST, "tables": OP_TABLES, "grooves": OP_GROOVES, "mix": OP_MIX},
+    "polar-orbit": {"instruments": PO_INST, "tables": PO_TABLES, "grooves": {}, "mix": PO_MIX},
 }
 
 
 # ======================================================================= consistency check
-VALID_ANY = {"OFF", "CHA", "PSL", "TBL", "GRV", "NTH", "RET", "KIL", "HOP", "PVB", "FIN", "DE1", "XRZ", "DJC", "TIC"}
-ONLY = {"COL": {"MACROSYN"}, "CUT": {"SAMPLER", "MACROSYN", "WAVSYNTH", "FMSYNTH"}}
+VALID_ANY = {"OFF", "CHA", "PSL", "TBL", "GRV", "NTH", "RET", "KIL", "HOP", "PVB", "FIN", "DE1", "XRZ", "DJC", "TIC",
+             "SED", "THO", "MTT", "REP", "RTO", "VOL", "RNL"}
+ONLY = {"COL": {"MACROSYN"}, "CUT": {"SAMPLER", "MACROSYN", "WAVSYNTH", "FMSYNTH", "HYPERSYNTH"},
+        "CRD": {"HYPERSYNTH"}}
 NO_INSTRUMENT = {"XRZ", "DJC"}  # mixer commands: fine on a track with no instrument
 
 
 def check():
     import importlib
     problems = []
-    for song, modname in (("faded-polaroid", "fp"), ("overpass", "op")):
+    for song, modname in (("faded-polaroid", "fp"), ("overpass", "op"), ("polar-orbit", "po")):
         mod = importlib.import_module(modname)
         inst = SONGS[song]["instruments"]
         used = {}

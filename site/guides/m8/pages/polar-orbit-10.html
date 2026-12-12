@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Orbit 10: Live mode and the mix</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+<m8-player src="../songs/polar-orbit.json" step="10" label="The whole song, on plain tones"></m8-player>
+
+<p class="kicker">Polar Orbit · step 10 of 10</p>
+<h1>Live mode and the mix</h1>
+
+<p>Two last things. First, perform the pass yourself: in Live mode each track plays on its own, and you
+bring the layers in and take them out by hand, in your own time. Then the space the song lives in: one
+long, dark reverb, a delay the bells and the lead live in, and a low end kept mono under a wide sky.</p>
+
+<h2>Live mode</h2>
+<p>"Live mode allows playing, cueing, or stopping each track independently and from anywhere in the song
+structure" (manual p. 17).</p>
+<ul>
+  <li><kbd>SHIFT</kbd>+<kbd>LEFT</kbd> in the song view enters or leaves Live mode.</li>
+  <li><kbd>PLAY</kbd> on a cell cues that track's chain. By default it waits for the chain that's playing to
+  finish before it starts. <b>LIVE QUANTIZE</b>, in the project view, changes that.</li>
+  <li><kbd>SHIFT</kbd>+<kbd>PLAY</kbd> stops a cued or playing track.</li>
+  <li><kbd>LEFT</kbd>+<kbd>PLAY</kbd> cues a whole song row at once (manual p. 18).</li>
+</ul>
+<p>Every chain in this song starts with its own note (the held parts are struck again at the top of every
+row, step 2), so any cell can be cued and sound right away.</p>
+
+<h3>The pass, performed</h3>
+<ol class="do">
+  <li>Enter Live mode with the cursor on row 00. Cue tracks 4, 7 and 8, then track 1: the pad's opening,
+  the sky, the dust, the hiss.</li>
+  <li>Let it run. When you're ready, move down and cue the next arrival, one track at a time: track 5 on row
+  01, 3 on row 02, 2 on row 03, 1 on row 04 (the kick replaces the hiss), 6 on row 05.</li>
+  <li>For the pass overhead, <kbd>LEFT</kbd>+<kbd>PLAY</kbd> on row 06 cues the whole B row at once; row 07
+  brings the A row back.</li>
+  <li>Then take them out in roughly the reverse order with <kbd>SHIFT</kbd>+<kbd>PLAY</kbd>, or cue rows 09 and
+  0A on each track for the written exits, and finish on row 0B's hiss.</li>
+</ol>
+<p>The firmware has refined this over the years; the changelog notes, for example, that "individual chain
+lengths [are] now respected before proceeding to the queued chain". Every chain here is eight bars, so the
+tracks stay in step however you cue them.</p>
+
+<p class="unverified">What a cued track does after its chain ends: does it move on down the song to the next
+row, or loop the chain it was cued on? The manual doesn't say. Either works for the pass; if it loops, you
+move each track on by hand. <b>Report back:</b> which does it do? And does row 0B's <code>HOP FF</code> stop a
+track in Live mode too?</p>
+
+<div class="listen"><span class="label book-only">Listen for</span>How long you can leave a layer alone before
+it needs the next one. The written song gives each arrival eight bars; played live, the bells or the bass can
+sit for two rows, or one.</div>
+
+<h2>The mix</h2>
+<p>From the Mixer view, <kbd>SHIFT</kbd>+<kbd>DOWN</kbd> opens the effect settings (manual p. 43). The manual
+names the parameters but gives no scales, so these are starting points by ear.</p>
+<m8-mix show="reverb delay modfx"></m8-mix>
+<ul>
+  <li><b>Reverb SIZE F0, DECAY D8</b>: very large and long, a clear night sky. Its INPUT EQ cuts below about
+  250 Hz and above about 3 kHz: the tail is dark, and the kick and bass never reach it. <b>SHIMMER 00</b>: the
+  glint here is the B natural, not the tail. <b>MOD DEPTH 40</b>: the tail drifts like everything else.</li>
+  <li><b>Delay TIME 0C, FEEDBACK 70</b>: a dotted eighth, four or five audible repeats. The bells' echoes
+  carry into the slots their chances leave empty, the lead's into its long notes. INPUT EQ about 400 Hz to
+  3.5 kHz: thin, dark repeats, shortwave. <b>REVERB SEND 50</b>: the echoes melt into the reverb.</li>
+  <li><b>ModFX CHORUS, WIDTH FF</b>: the tape flutter, and the pad's and sky's width.</li>
+</ul>
+<p class="unverified">That delay TIME <code>0C</code> is a dotted eighth. The manual: "First digit is in beats,
+second digit is in fractions of a beat" (p. 43). <b>Report back:</b> what does the help line say for
+<code>0C</code>? If not 0.75 beats, find the value that is.</p>
+
+<h3>Who sends where</h3>
+<table class="values">
+  <thead><tr><th>Inst</th><th>DRY</th><th>MFX</th><th>DEL</th><th>REV</th><th>PAN</th></tr></thead>
+  <tbody>
+    <tr><td>00 kick</td><td>D0</td><td>00</td><td>00</td><td>00</td><td>80</td></tr>
+    <tr><td>01 rim</td><td>98</td><td>00</td><td>00</td><td>38</td><td>88</td></tr>
+    <tr><td>02 telemetry</td><td>68</td><td>00</td><td>18</td><td>40</td><td>68</td></tr>
+    <tr><td>03 Geiger</td><td>60</td><td>00</td><td>00</td><td>40</td><td>98</td></tr>
+    <tr><td>04 bass</td><td>C8</td><td>00</td><td>00</td><td>08</td><td>80</td></tr>
+    <tr><td>05 pad</td><td>C0</td><td>28</td><td>08</td><td>70</td><td>80</td></tr>
+    <tr><td>06 bells</td><td>90</td><td>10</td><td>58</td><td>50</td><td>70</td></tr>
+    <tr><td>07 lead</td><td>A8</td><td>18</td><td>40</td><td>50</td><td>90</td></tr>
+    <tr><td>08 sky</td><td>88</td><td>40</td><td>10</td><td>80</td><td>80</td></tr>
+    <tr><td>09 dust</td><td>50</td><td>00</td><td>00</td><td>18</td><td>80</td></tr>
+    <tr><td>0A hiss</td><td>30</td><td>20</td><td>00</td><td>00</td><td>80</td></tr>
+  </tbody>
+</table>
+<p>The bells and the lead are the parts in the delay; the pad and the sky carry the reverb. The kick and bass
+stay dry, mono and centered. The velocities in the phrases assume these levels: keep them, and balance here.</p>
+
+<h3>A mono low end under a wide sky: EQ 05 and 06</h3>
+<p>In an instrument, set EQ to the slot number, then <kbd>EDIT</kbd> on it (or <kbd>SHIFT</kbd>+<kbd>RIGHT</kbd>)
+opens the EQ editor (manual pp. 23, 39).</p>
+<m8-mix show="eq"></m8-mix>
+<ul>
+  <li><b>EQ 05, on the pad</b>: a low cut at about 500 Hz in <b>MODE SIDE</b>. Below 500 Hz only the stereo
+  difference is cut, so the pad's F3 and C4 stay full but mono, and the bass and kick have the center to
+  themselves; above it, WIDTH and the chorus stay wide. Low Tide used the same trick (Dirtywave meetup #32).
+  The sky doesn't get it: at F4 and D4 it would fold into mono.</li>
+  <li><b>EQ 06, on the bells and the lead</b>: a low cut at about 400 Hz (nothing below is theirs: the lead's
+  lowest note is C5, the bells' G5) and a high cut at about 7 kHz, the radio's band edge.</li>
+</ul>
+<p class="unverified">Whether the EQ editor shows FREQ in Hz or hex (Low Tide's open question too).
+<b>Report back:</b> which?</p>
+
+<h3>The limiter, barely touching</h3>
+<m8-mix show="mixer"></m8-mix>
+<p>Main mix EQ flat: every low-end problem is handled at its source. <b>LIM</b> about <code>10</code>, raised only
+until the limiter's line on the MIX meter moves on the loudest rows, 07 and 08, and nowhere else. OTT
+<code>00</code>, DJF <code>80</code> (off).</p>
+<p class="unverified">The reverb's scales. <b>Report back:</b> is SIZE F0 with DECAY D8 long and dark but not a
+wash? The bells' and the rim's tails should stay separable.</p>
+
+<h2>When you're home</h2>
+<p>Project view, <b>RENDER</b>: MIXED or STEMS, SONG ROW START 00, LAST 0B, with REVERB, DELAY and LIMITER on.
+Leave a few seconds at the end for the reverb.</p>
+
+<p>That's Polar Orbit. Its instruments are on the cards <a href="page:sky-pad">Sky pad</a>,
+<a href="page:ground-bass">Ground bass</a>, <a href="page:air-and-dust">Air and dust</a>,
+<a href="page:signal-bell">Signal bell</a>, <a href="page:telemetry-ticks">Telemetry ticks</a>,
+<a href="page:drums-from-scratch">Drums from scratch</a> and <a href="page:whistle-lead">Whistle lead</a>.</p>
+</main>
+</body>
+</html>

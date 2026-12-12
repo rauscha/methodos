@@ -8,6 +8,10 @@ from `tools/songs/po.py`; the sheet is rebuilt with
 `cd tools/songs && python3 assemble.py po po_tpl.md ../../docs/songs/polar-orbit-parts.md`.
 Nothing here has been played on the device.
 
+**Two decisions applied by the orchestrating session, 2026-12-11** (in `po.py`, and below as
+changes 4 and 10): the counter-line's first note now enters on beat 3, so the theme's last note
+holds over the bar line; and the song ends after row 0B (`HOP FF`) instead of looping.
+
 ## Changes, and the choices that are his
 
 ### Changes to the plan
@@ -28,14 +32,13 @@ Nothing here has been played on the device.
    then have to start with a note. Since 6.6 a same-instrument strike picks up the envelope from its
    current level (changelog; his notes), so the strike should be inaudible. **Unverified**
    (section 10, check 1), with a fallback that needs no new chains.
-4. **The theme's last A5 can't be held over the bar line into the next row.** In rows 05 and 07
-   the theme is followed by the counter-line, whose first note (F5, or F6) starts on the next row's
-   downbeat; both are fixed. So the A5 (row 07: the C6) lasts the whole of bar 8 and moves on at the
-   bar line. The plan's "resolves by the harmony moving under it" still half happens: A5 over the
-   G/F bank is the ninth, and F5 arrives as the third of Dm11 under it. **Not applied, his choice:**
-   start the counter-line's first note on beat 3 instead (row 8 of phrase 90), so the A5 is held
-   over the bar line and sounds as the fifth of Dm11 for two beats first. That changes a fixed
-   rhythm, so it is only offered.
+4. **The counter-line's first note enters on beat 3** (row 8 of phrase 90), not on the downbeat.
+   **Applied by the orchestrating session** (it was offered here as his choice). The theme's last
+   note is now held over the bar line for two beats before the counter-line's F5 (F6 in row 08)
+   comes in: in row 06 the A5 sounds as the fifth of Dm11, the plan's "resolves by the harmony
+   moving under it"; in row 08 the held note is row 07's C6, the seventh of Dm11. Played straight
+   into row 06 or 08 (from the song view, or cued in Live mode), the first two beats of the lead are
+   silent.
 5. **The bass plays F1 only; no F2 doubling.** Instrument 04 plays its own octave inside the patch
    (voices file); the plan's "soft F2 octave allowed late in the row" is not used.
 6. **Row 0B ends with the hiss, not the dust.** The sky's OFF is on bar 1 (it fades over about two
@@ -51,6 +54,15 @@ Nothing here has been played on the device.
    chain 61 with `0C` in every TSP cell, rather than seven new phrases. `tools/songs/spec.py` and
    `assemble.py` gained an optional TSP column for this (`po.CTSP`); Overpass and Faded Polaroid
    regenerate byte-identical.
+
+10. **The song ends instead of looping.** **Applied by the orchestrating session.** Every track's
+    last chain in row 0B ends in the shared phrase `FC`, whose row F holds `HOP FF` (manual p. 77:
+    "HOPFF stops playback of the current track"). Chain 14 also plays in row 03, so row 0B's track 1
+    gets a copy, chain 16, ending in FC; the dust's chain 81 (row 0B only) ends in FC; and tracks 2
+    to 7 get chain FD, the silence chain with FC as its last bar. The earlier songs loop (an empty
+    song row sends every track back to row 00); this is the first that stops. **Unverified**
+    (section 10, check 16): that the hiss's release finishes before the stop, and what the transport
+    does when all eight tracks have stopped.
 
 ### Changes to the voices file
 
@@ -76,18 +88,12 @@ Recorded at the top of `docs/songs/polar-orbit-instruments.md` too.
 ### Open choices for Andrew
 
 - The hiss on track 1 (change 1), and whether its fades should be longer or shorter.
-- Starting the counter-line's first note on beat 3 so the theme's A5 holds over the bar line
-  (change 4).
 - **Two rubs in the plan's fixed notes** (section 9): the counter-line's F5 over the pad's E5 in
   the first bar of each B row (a half step; F6 against E5 in row 08, a minor ninth). Both are the
   third and ninth of Dm11 a step apart, a cluster ambient pads use on purpose; if it bites on his
   speakers, the remedy would change a fixed note (F5 to A5), so it is only flagged.
 - Row 08's octave-up line ends on G6, so the theme's return in row 09 starts a seventh lower (A5)
   instead of a step up. Keeping the plan's G6; the alternative is a G5 in bar 8 of row 08.
-- After row 0B the song loops to row 00 (manual p. 17: a track at an empty song cell "will loop
-  back to the beginning of its list of chains"): the next pass. That fits the song; if he wants it
-  to stop, `HOP FF` on the last row of the hiss's last phrase stops track 1, and every track needs
-  one.
 
 ## 1. Header
 
@@ -249,7 +255,8 @@ As the plan writes them. A rows (05, 07, 09): A5 G5 E5, E5 held, D5 then a slide
 the long **B5** (`PSL 0C`), A5, the sigh again, C5, D5 G5, and A5 (`PSL 06`). Row 07 adds the turn
 (B5 A5 before the long B5, scooped up with `PSL 03`) and ends climbing A5 to **C6**. Row 09 plays
 bars 1–4 and stops on the long B5, which fades over bars 4–5 (`VOL 00`, then `REP F8`) and is
-released in bar 6. B rows: one long note a bar, F5 E5 D5 E5 C5 D5 G5 (held two bars), with slow
+released in bar 6. B rows: one long note a bar, F5 (from beat 3, under the theme's held last
+note) E5 D5 E5 C5 D5 G5 (held two bars), with slow
 slides (`PSL 06`) into the E5 over B♭ and the G5; row 08 the same an octave up by chain TSP.
 
 The vibrato needs no commands: the voices file's envelope fades it in over two beats, so the
@@ -259,6 +266,11 @@ quarter notes (G5, E5 in bar 1) are plain and every long note blooms.
 
 Sky: `F-4` in A rows, `D-4` in B rows, struck at the top of each row; OFF at the start of row 0B.
 Dust: `C-8` at the top of every row; OFF in bar 4 of row 0B.
+
+### The end (row 0B)
+
+Every track's last chain ends in phrase `FC`: `HOP FF` on its row F stops the track, so the song
+stops after row 0B instead of looping back to row 00.
 
 ## 5. Song rows
 
@@ -306,12 +318,13 @@ What each step does on the device:
 | 08 | The pass again | 12 | 22 | 31 | 42 | 53 | 63 | 71 | 80 | the counter-line an octave up; the same ticks as row 07 |
 | 09 | Losing signal | 15 | 23 | 30 | 41 | 54 | 64 | 70 | 80 | the drums gone, the hiss back; ticks and bells thin; the theme's first half, its B fading |
 | 0A | Setting | 13 | | 32 | 43 | 55 | | 70 | 80 | the last bells; the last F (off in bar 6); the pad's filter closing, off in bar 7 |
-| 0B | Hiss | 14 | | | | | | FE | 81 | the sky released at once, the dust in bar 4, the hiss fading out last |
+| 0B | Hiss | 16 | FD | FD | FD | FD | FD | FD | 81 | the sky released at once, the dust in bar 4, the hiss fading out last; HOP FF stops every track at the end |
 
 An empty cell is the silence chain FE (an OFF, then nothing), as in Low Tide: the finished song
 fills every empty cell with it, because an empty cell on the M8 sends the track back to the top of
-its list (manual p. 17). Row 0B's sky cell is FE on purpose: its OFF on row 0 starts the sky's
-6-second release.
+its list (manual p. 17). Row 0B is the exception: its cells hold chain FD (the silence chain
+with `HOP FF` in its last bar), 16 and 81, all ending in phrase FC, so every track stops there.
+The sky's FD starts with an OFF on row 0, which starts its 6-second release.
 
 **Additive, then subtractive.** In: pad, sky, dust and hiss (00), bells (01), bass (02), ticks (03;
 the hiss leaves), kick (04), lead (05), rim (06). Out: the drums (09, the hiss returns), the ticks
@@ -339,6 +352,7 @@ hand.
 | 13 | 1 | 15 FE FE FE FE FE FE FE | — | 4 | hiss: struck, held |
 | 14 | 1 | 15 FE FE FE 16 FE 17 FE | — | 9 | hiss: struck, fades from bar 5, off in bar 7 |
 | 15 | 1 | 18 FE FE 19 FE FE FE FE | — | 9 | hiss: fades in over three bars |
+| 16 | 1 | 15 FE FE FE 16 FE 17 FC | — | 9 | hiss: as 14, then HOP FF: the end (row 0B) |
 | 10 | 1 | 10 10 10 10 10 10 10 10 | — | 9 | kick, soft |
 | 11 | 1 | 11 11 11 11 11 11 11 11 | — | 9 | kick |
 | 12 | 1 | 12 12 12 13 12 12 14 13 | — | 7 | kick and rim; the rim late in bars 4, 7 and 8; a ghost in bar 7 |
@@ -367,8 +381,9 @@ hand.
 | 70 | 7 | 70 FE FE FE FE FE FE FE | — | 4 | sky on F |
 | 71 | 7 | 71 FE FE FE FE FE FE FE | — | 4 | sky on D |
 | 80 | 8 | 80 FE FE FE FE FE FE FE | — | 4 | dust |
-| 81 | 8 | 80 FE FE FD FE FE FE FE | — | 9 | dust, off in bar 4 |
+| 81 | 8 | 80 FE FE FD FE FE FE FC | — | 9 | dust, off in bar 4; HOP FF at the end |
 | FE | any | FD FE FE FE FE FE FE FE | — | 9 | silence: an OFF, then nothing (the finished song's empty cells) |
+| FD | any | FD FE FE FE FE FE FE FC | — | 9 | the end: an OFF, then nothing, then HOP FF (row 0B's silent tracks) |
 
 ## 7. Phrases
 
@@ -1020,15 +1035,15 @@ Staff: | C8 crackle, held (no pitch) |
 
 ### Track 6: the lead, the B counter-line (instrument 07)
 
-#### Phrase 90 · track 6 · counter-line, bar 1, over D: the third of Dm11 · step 8
+#### Phrase 90 · track 6 · counter-line, bar 1, over D: the third of Dm11, from beat 3 · step 8
 
-One long note a bar, following the bass from above. Row 08 plays these same phrases an octave up: chain 63 has 0C in every TSP cell.
+One long note a bar, following the bass from above. The first one waits until beat 3, so the theme's last note (A5, the fifth of Dm11) rings over the bar line for two beats. Row 08 plays these same phrases an octave up: chain 63 has 0C in every TSP cell.
 
-Staff: | F5 whole → |
+Staff: | (the theme's last note, tied) half  F5 half → |
 
 | Row | N | V | I | FX1 | FX2 | FX3 | Step | Note |
 |-----|---|---|---|-----|-----|-----|------|------|
-| 0 | F-5 | 54 | 07 |  |  |  | 8 |  |
+| 8 | F-5 | 54 | 07 |  |  |  | 8 | enters on beat 3: until then the theme's last note holds over the bar line |
 
 #### Phrase 91 · track 6 · counter-line, bar 2, over D: the ninth · step 8
 
@@ -1077,6 +1092,18 @@ Staff: | G5 whole → |
 | Row | N | V | I | FX1 | FX2 | FX3 | Step | Note |
 |-----|---|---|---|-----|-----|-----|------|------|
 | 0 | G-5 | 54 | 07 | PSL 06 |  |  | 8 | a slow slide up from the note before |
+
+### F
+
+#### Phrase FC · track any · the end: HOP FF · step 9
+
+Shared: the last phrase of every track in row 0B. Row F's HOP FF stops the track instead of letting it loop back to row 00.
+
+Staff: | no new note; the track stops after row F |
+
+| Row | N | V | I | FX1 | FX2 | FX3 | Step | Note |
+|-----|---|---|---|-----|-----|-----|------|------|
+| F |  |  |  | HOP FF |  |  | 9 | HOP FF stops this track (manual p. 77) |
 
 ### Shared phrases (any track)
 
@@ -1135,8 +1162,8 @@ against the chord of its bar (`python3 po.py`). Unexpected: none. Expected, from
 
 - **Counter-line F5 over the pad's E5**, the first bar of row 06 (a half step), and F6 over E5 in
   row 08 (a minor ninth). Both come from fixed material (the counter-line's first note, the stack's
-  top). Over Dm11 they are the third and the ninth, a cluster pads use on purpose; it lasts a bar.
-  Flagged above.
+  top). Over Dm11 they are the third and the ninth, a cluster pads use on purpose; since the
+  counter-line now enters on beat 3, it lasts half a bar. Flagged above.
 - **The bell's F6 against the pad's E5** is a minor ninth whenever the tune reaches its seventh
   note: the Fmaj7 color with the root on top, in both fixed parts. It is a ping that dies in a bar.
 - **Row 08's E6 (counter-line) against the bell's F6**, a half step in the same octave, if the
@@ -1243,6 +1270,17 @@ Each becomes an Unverified box on the pages.
 14. **Chain TSP on a Wavsynth lead.** Row 08 should sound an octave above row 06 (instrument 07 has
     TRANSP. ON).
 15. **Live mode** (step 10): whether a cued track moves on down the song or loops its chain.
+16. **`HOP FF` ends the song.** Play rows 0A and 0B: after row 0B's last bar nothing should start
+    again. Does the transport stop by itself once all eight tracks have stopped, or does the play
+    position run on in silence? Does the hiss's release (from its OFF in bar 7) finish before
+    track 1 stops? If a stopped track cuts the release short, move the hiss's OFF in chain 16 to
+    bar 6 (phrase 17 into the sixth cell).
+17. **Whether rows after a SED stay seeded.** The manual: SED "will reset all random values to a
+    specific state" for the track. Read literally, everything random after a SED on that track
+    repeats too, so rows 02–03 (after row 01's `SED 07`) and 09–0A (after rows 04–08's) would also
+    be the same every time the song is played from row 00, though they carry no SED of their own.
+    Listen to rows 02–03 on two playbacks from row 00. If they are identical, the "new every pass"
+    rows need playback to start below the seeded row, or the SEDs taken out.
 
 ## 11. For the builder
 
@@ -1253,13 +1291,16 @@ Each becomes an Unverified box on the pages.
   - `po.W` (the working rows, steps 2–8) and `po.FINAL_STEP = 9`: `song_rows(po.W, po.SONG,
     range(2, 9), po.FINAL_STEP)`. The finished song arrives at step 9 and stays for step 10.
   - `po.C["FE"]` is the silence chain (FD, then seven FE), the same one the generators add as
-    `FE_CHAIN`; row 0B names it on track 7.
+    `FE_CHAIN`. `po.C["FD"]` is the end chain (FD, six FE, then FC with `HOP FF`); row 0B names
+    it on tracks 2 to 7.
   - `po.TRACKS`, `po.HARMONY` (the harmony list, in the shape `harm()` builds), `po.BANKS` (the
     pad's two banks, for the roll and the demo, as Overpass's `VOICING`), `po.BELL_TABLE`.
 - Track 1 holds two parts: the hiss (0A) in rows 00–03 and 09–0B, the kick and rim (00, 01) in
   04–08.
 - The kit doesn't model TIC 00 tables (`expandTables` skips TIC 00): the bells will draw and play
   as G5 unless the demo expands table 06 per trigger. It also doesn't play CHA, SED, RNL, MTT,
-  RET, REP or THO; the roll draws every chance hit.
+  RET, REP or THO; the roll draws every chance hit. (Since done by the builder: the kit steps a
+  TIC 00 table once per trigger that plays, follows THO, and seeds CHA with SED; see
+  `docs/m8-guide-plan.md`, revision 6.)
 - The instruments, table 06 and the mix are not yet in `tools/songs/instruments.py` (voices file,
   last note).

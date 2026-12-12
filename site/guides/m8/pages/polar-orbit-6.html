@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Orbit 6: telemetry</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+<m8-player src="../songs/polar-orbit.json" step="6" focus="2" label="The ticks alone, as plain clicks: where they land and which ones drop out"></m8-player>
+
+<p class="kicker">Polar Orbit · step 6 of 10</p>
+<h1>Telemetry</h1>
+
+<p>The satellite's data ticking in: tiny digital chirps, like a modem heard down a long hallway, and
+grainy clicks like a Geiger counter in the next room. Short, high, very quiet, and slightly different
+every hit. Three phrase commands do the work: a random value on every hit, chances, and small nudges off
+the grid.</p>
+
+<div class="listen"><span class="label book-only">Listen for</span>No two bars alike in row 00. Every so
+often a quick roll of chirps, each a little quieter. Some hits a hair late, so the line never sits
+exactly on the grid. Then row 01: the same packet every time it comes round.</div>
+
+<h2>02 TELEMETRY: DIGITAL MOD</h2>
+<p>The Macrosynth's DIGITAL MOD model synthesizes a telecom signal: the note is the carrier, TIMBRE the
+bit rate, COLOR the 8-bit value being sent (manual p. 87). Change COLOR and you send a different byte.</p>
+<m8-instrument inst="02"></m8-instrument>
+<ul>
+  <li><b>TIMBRE 60</b>: a bit rate fast enough that a 64 ms chirp holds several symbols, so it sounds like
+  data rather than a beep.</li>
+  <li><b>COLOR 80</b>: the middle, the base the random values move around.</li>
+  <li><b>HIGHPASS, CUTOFF 50</b>: thin, no body. <b>DRY 68</b>, very quiet. <b>DEL 18, REV 40</b>: the
+  hallway.</li>
+  <li><b>MOD 1, AHD on VOLUME, DEC 02</b>: two ticks, 64 ms, gone well before the next sixteenth.</li>
+  <li><b>Notes</b> <code>F-7</code>, <code>G-7</code>, <code>A-7</code>: carriers around 3 kHz, and three
+  notes every chord in the song contains, so the data never rubs against the harmony.</li>
+</ul>
+
+<h2>03 GEIGER: CLOCKED NOISE</h2>
+<p>Random values at a rate set by the note; TIMBRE adds periodicity, COLOR sets how coarse the steps are
+(manual p. 87). A 32 ms burst of it, dulled, is a click with grain in it.</p>
+<m8-instrument inst="03"></m8-instrument>
+<p>TIMBRE <code>00</code> (no pitch), COLOR <code>30</code> (coarse), CUTOFF <code>90</code>, panned right
+where TELEMETRY sits left, and dry. Notes <code>C-7</code> and <code>G-6</code> set its clock, not a pitch.
+Track 2 plays one instrument at a time, so the phrases switch between 02 and 03 by the I column.</p>
+
+<h2>A different byte every hit: COL and RNL</h2>
+<ul>
+  <li><b><code>COL 00</code></b> in FX1: COL is COLOR's command, and it's relative (your test on Faded
+  Polaroid's chords). A note with an instrument number resets COLOR to 80, so <code>COL 00</code> sends
+  byte 80.</li>
+  <li><b><code>RNL FF</code></b> in FX2: RNL "randomizes the FX command to the left" (manual p. 77), here the
+  COL, over the full range with <code>FF</code>. So each hit sends a random byte.</li>
+  <li>RNL sits in FX2, not FX1, on purpose: in the first column it would randomize the note and the
+  instrument number instead.</li>
+</ul>
+
+<h2>Chances, nudges and rolls: CHA, MTT, RET</h2>
+<p>The third lane holds one of three commands:</p>
+<ul>
+  <li><b><code>CHA 8F</code></b> and its kin: the hit's chance, as on the bells. CHA's X covers everything to
+  its left, so a skipped hit skips its byte too.</li>
+  <li><b><code>MTT 02</code></b>, <b><code>03</code></b>: micro-time, the row's timing moved in eighths of a tick
+  (manual p. 79). At 78 BPM a tick is 32 ms, so <code>02</code> is 8 ms late, <code>03</code> 12 ms. Not
+  enough to hear as late; enough that the line stops sounding machine-tight. The "chill Autechre" feel.</li>
+  <li><b><code>RET 43</code></b>: a retrigger every 3 ticks, each one a little quieter (X from 0 to 7 lowers
+  the volume; manual p. 77): a little roll of chirps, once every fourth bar.</li>
+</ul>
+<m8-phrase phrase="22"></m8-phrase>
+<m8-phrase phrase="24" compact></m8-phrase>
+
+<h2>The same packet: SED 2A</h2>
+<p>Phrase <code>28</code> is phrase 25, the full bar, with <code>SED 2A</code> on a row of its own, row 0,
+before the first hit. It opens chain 22, which song rows 07 and 08 both play in step 9: overhead, the
+satellite sends the same packet twice, byte for byte. Everywhere else the ticks are never the same twice.</p>
+<m8-phrase phrase="28" compact></m8-phrase>
+
+<h2>Enter it</h2>
+<ol class="do">
+  <li>Instruments <code>02</code> and <code>03</code>: TYPE MACROSYN, then the settings above.</li>
+  <li>Phrases <code>22</code> to <code>28</code> as shown (the parts sheet has all of them). On a TELEMETRY hit,
+  FX1 is always <code>COL 00</code> and FX2 always <code>RNL FF</code>.</li>
+  <li>Chain <code>21</code>: <code>22 23 22 24</code> twice, the roll every fourth bar. Chain <code>22</code>:
+  <code>28 26 25 27 25 26 25 27</code>.</li>
+  <li>Song view, track 2: row 00 chain <code>21</code>, row 01 chain <code>22</code>.</li>
+</ol>
+<m8-chain chain="21" compact></m8-chain>
+<m8-chain chain="22" compact></m8-chain>
+
+<p class="unverified">COL on DIGITAL MOD. Highlight COLOR in the instrument, go to the phrase: the default FX
+becomes COLOR's command (manual p. 82). <b>Report back:</b> does it read <code>COL</code>, and does the help line
+call it relative?</p>
+<p class="unverified">That <code>RNL FF</code> in FX2 randomizes the FX1 command. <b>Report back:</b> do the
+hits sound audibly different from each other? If only slightly, try COLOR nearer <code>00</code>.</p>
+<p class="unverified">That CHA in FX3 covers the whole row to its left (X is "the left side", manual p. 76).
+<b>Report back:</b> when a hit drops out, is it fully silent?</p>
+<p class="unverified">MTT's sign. <code>MTT 06</code> on the rim (step 7) and <code>02</code>/<code>03</code>
+here should be late, not early; the changelog says negative values exist. <b>Report back:</b> what does the help
+line show for <code>MTT 03</code>?</p>
+<p class="unverified">RET's span: written as retriggering until the next note, two rows, about four chirps.
+<b>Report back:</b> how many chirps do you hear in the roll? If two, it only fills its own row; nothing breaks.</p>
+<p class="unverified">Whether a 2-tick chirp holds enough symbols to sound like data. If it's just a blip,
+raise TIMBRE, or HOLD to <code>01</code>. <b>Report back:</b> blip or data?</p>
+
+<p class="demo-note app-only">The demo plays each hit as a plain click, on time: CHA and SED it follows, but not
+RNL, MTT or RET. What you hear is where the hits land and which ones drop out.</p>
+
+<h2>Things to try</h2>
+<ul>
+  <li><code>RNL 0F</code> instead of <code>FF</code>: the byte only varies in its second digit, a smaller wobble.</li>
+  <li>TIMBRE at <code>C0</code>: faster data, more like a fax.</li>
+</ul>
+
+<p>The ticks are the <a href="page:telemetry-ticks">Telemetry ticks</a> card.
+Next: <a href="page:polar-orbit-7">step 7, the pulse</a>.</p>
+</main>
+</body>
+</html>

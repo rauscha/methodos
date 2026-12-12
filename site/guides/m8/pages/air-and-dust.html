@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air and dust</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+
+<m8-player src="../patches/air-and-dust.json" label="The sky's held note; the dust and hiss are silent here"></m8-player>
+
+<p class="kicker">Patch card · Macrosynth · texture</p>
+<h1>Air and dust</h1>
+
+<p>Three textures made from nothing: a breathing cloud of sine grains for the sky, sparse crackle for an
+old radio, and the faint hiss of the set. Polar Orbit's textures (<a href="page:polar-orbit-4">step 4</a>),
+the no-sample answer to the <a href="page:field-loop">Field recording loop</a>.</p>
+
+<p class="demo-note app-only">The demo plays the sky as a plain held tone. The dust and hiss are noise, so they
+are silent here.</p>
+
+<h2>08 AIR: GRANULAR CLOUD</h2>
+<m8-instrument inst="08"></m8-instrument>
+<p>Short sine grains around the note (F-4 or D-4); TIMBRE <b>50</b> sets the density, which an LFO swells over
+about 16 bars (FREQ <b>FF</b>); COLOR <b>30</b> scatters their pitch a little. A big chorus and reverb send
+give it the width. About 3.7 s in, 6 s out.</p>
+
+<h2>09 DUST: PARTICLE NOISE</h2>
+<m8-instrument inst="09"></m8-instrument>
+<p>Random decaying pings: TIMBRE <b>14</b>, sparse; COLOR <b>C0</b>, every pop different; DEGRADE <b>18</b>,
+grit. A DRUNK LFO on TIMBRE makes the density wander. Note C-8, DRY 50: a whisper.</p>
+
+<h2>0A HISS: FILTERED NOISE</h2>
+<m8-instrument inst="0A"></m8-instrument>
+<p>White noise with no resonance, mostly the high-pass output, dulled at B8, DRY 30: barely there. A DRUNK LFO
+on the cutoff lets it drift like a radio off the station. It needs a track of its own: one track can't play
+the pops and a hiss at once.</p>
+
+<h2>Try</h2>
+<ul>
+  <li>The sky's COLOR at <code>80</code>: a starfield instead of a sky.</li>
+  <li>The dust's TIMBRE at <code>40</code>: rain on the roof.</li>
+</ul>
+
+<p class="unverified">Not yet tried on an M8: the SHAPE numbers (pick by name), whether the grains shimmer at F4,
+and whether C-8 exists.</p>
+</main>
+</body>
+</html>

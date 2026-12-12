@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Orbit 8: the theme</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+<m8-player src="../songs/polar-orbit.json" step="8" focus="6,4" label="The lead over the pad: the theme, then the counter-line"></m8-player>
+
+<p class="kicker">Polar Orbit · step 8 of 10</p>
+<h1>The theme</h1>
+
+<p>The tune: a soft, slightly wonky whistle, the classic Boards of Canada lead, playing a slow eight-bar
+melody built around one note, the Lydian B natural. Over the B loop it changes to a counter-line of long
+notes that follows the bass from above.</p>
+
+<m8-roll tracks="6,4"></m8-roll>
+
+<div class="listen"><span class="label book-only">Listen for</span>Bar 3: a slide up a sixth to a long
+B5, held into bar 4, the brightest moment in the song. Short notes stay plain; held notes start to
+waver after a couple of beats. At the end of the theme the last A5 holds over the bar line, and the
+counter-line comes in under it on beat 3.</div>
+
+<h2>The A theme</h2>
+<table class="values">
+  <thead><tr><th>Bar</th><th>Chord</th><th>Notes and rhythm</th><th>Phrase</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Fmaj9</td><td>A5 half, G5 quarter, E5 quarter</td><td>60</td></tr>
+    <tr><td>2</td><td>Fmaj9</td><td>E5 held for the whole bar</td><td>FE</td></tr>
+    <tr><td>3</td><td>G/F</td><td>D5 half, then a slide up to B5, half, tied</td><td>62</td></tr>
+    <tr><td>4</td><td>G/F</td><td>B5 half (tied), A5 half</td><td>63</td></tr>
+    <tr><td>5</td><td>Fmaj9</td><td>A5 half, G5 quarter, E5 quarter</td><td>60</td></tr>
+    <tr><td>6</td><td>Fmaj9</td><td>C5 whole</td><td>64</td></tr>
+    <tr><td>7</td><td>G/F</td><td>D5 half, G5 half</td><td>65</td></tr>
+    <tr><td>8</td><td>G/F</td><td>A5, slid into, held over the bar line</td><td>66</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><b>A falling sigh</b>, A G E, then a leap of a sixth up to the B, held long. That B5 is the one note
+  only the A section has: the Lydian ♯4, the glint you heard in the pad's second chord.</li>
+  <li>The second half answers lower, down to C5, and ends rising, D G A, unresolved. A over G/F is the
+  ninth; when the next row's chord arrives under it, it becomes a chord tone. It resolves by the harmony
+  moving under it, not by the melody moving.</li>
+  <li>Every note is a chord tone or a ninth of its bar.</li>
+</ul>
+<m8-phrase phrase="60" compact></m8-phrase>
+<m8-phrase phrase="62" compact></m8-phrase>
+<m8-phrase phrase="66" compact></m8-phrase>
+<p><code>PSL</code> slides the pitch from the last note over a number of ticks (manual p. 78):
+<code>PSL 0C</code> into the B5 is an eighth note's slide, <code>PSL 06</code> into the last A5 a
+sixteenth's.</p>
+
+<h2>The B counter-line</h2>
+<table class="values">
+  <thead><tr><th>Bar</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7–8</th></tr></thead>
+  <tbody>
+    <tr><td>Bass</td><td>D</td><td>D</td><td>B♭</td><td>B♭</td><td>F</td><td>F</td><td>C</td></tr>
+    <tr><td>Lead</td><td>F5, from beat 3</td><td>E5</td><td>D5</td><td>E5</td><td>C5</td><td>D5</td><td>G5</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>One long note a bar, following the bass from above. <b>E5 over B♭</b> in bar 4 is the ♯11, the sweetest
+  note in the B section.</li>
+  <li><b>The first note waits until beat 3</b> (phrase 90, row 8). Until then the theme's last A5 rings over
+  the bar line, and for two beats it's the fifth of Dm11. Started directly from a B row, the lead's first
+  two beats are silent.</li>
+  <li><b>G5 in bars 7–8</b> is a step under the theme's first A5, so the return of the A section answers it.
+  Slow slides (<code>PSL 06</code>) lead into the E5 over B♭ and into the G5.</li>
+</ul>
+<m8-phrase phrase="90" compact></m8-phrase>
+<m8-phrase phrase="91,92,93,94,95,96"></m8-phrase>
+
+<div class="tip choice" data-choice="po-b-rubs"><span class="label book-only">Draft choice.</span>The
+counter-line's F5 sits a half step above the pad's top E5 for the second half of the B section's first
+bar (in row 08, an octave up, a minor ninth). Over Dm11 they are the third and the ninth, a cluster
+ambient pads use on purpose. If it bites on your speakers, the remedy changes a fixed note (F5 to A5),
+so it is left as written.</div>
+
+<h2>07 WHISTLE</h2>
+<m8-instrument inst="07" show="params"></m8-instrument>
+<ul>
+  <li><b>WAVSYNTH, SHAPE TRIANGLE</b>: the hollow, flute-like fundamental. <b>WARP 10</b>: pushed a little to
+  one side, a hint of the breathy edge of a whistle.</li>
+  <li><b>CUTOFF 98, RES 10</b>: soft, never shrill. <b>AMP 18, LIM POST:AD</b>: a little gain, clipped softly
+  after the filter (manual p. 58): warmth without brightness.</li>
+  <li><b>DEL 40</b>: the echoes fill the gaps between long notes. <b>EQ 06</b>: shared with the bells (step
+  10).</li>
+</ul>
+<m8-instrument inst="07" show="mods"></m8-instrument>
+<ul>
+  <li><b>MOD 1, ADSR on VOLUME</b>: ATK about <b>0.08 s</b>, a soft breath in; SUS FF; REL about <b>0.6 s</b>.</li>
+  <li><b>MOD 2, LFO on PITCH: AMT 03, FREQ 0A</b>: the strong slow wow, three times the pad's depth, a cycle
+  every 1.9 s, out of step with every other wobble in the song. That's the wonky.</li>
+  <li><b>MOD 3, AHD on MOD AMT: ATK 30, HOLD FF</b>: the late vibrato's fade-in. MOD AMT scales the next
+  slot's amount from 0 to 100% (manual p. 25: "Mod 3 affects 4"). ATK 30 is 48 ticks, two beats.</li>
+  <li><b>MOD 4, LFO on PITCH: AMT 04, FREQ 01, TRIG RETRIG</b>: the vibrato itself, one cycle a step,
+  restarting with each note. Absent on a quarter note, full after a half note.</li>
+</ul>
+
+<h2>Enter it</h2>
+<ol class="do">
+  <li>Instrument <code>07</code> as above.</li>
+  <li>Phrases <code>60</code> and <code>62</code> to <code>66</code>, and <code>90</code> to <code>96</code>, all on
+  instrument <code>07</code>.</li>
+  <li>Chain <code>60</code>, the theme: <code>60 FE 62 63 60 64 65 66</code>. Chain <code>61</code>, the
+  counter-line: <code>90 91 92 93 94 95 96 FE</code>.</li>
+  <li>Song view, track 6: row 00 chain <code>60</code>, row 01 chain <code>61</code>.</li>
+</ol>
+<m8-chain chain="60" compact></m8-chain>
+<m8-chain chain="61" compact></m8-chain>
+
+<p class="unverified">The late vibrato through MOD AMT: that MOD AMT is a DEST on 6.6.3, and that a zero
+envelope means no vibrato. <b>Report back:</b> is a quarter note plain and a whole note wavering by its end?
+If not, leave MOD 3 and 4 empty and use a table instead: TBL. TIC <code>0C</code>, table 07 rows 0–3 empty,
+row 4 <code>PVB 52</code>, row 5 <code>HOP 04</code>, the shape of Faded Polaroid's lead table.</p>
+<p class="unverified">The wobble depths. <b>Report back:</b> is the wow clearly wonky but not out of tune, and the
+vibrato never wider than a quarter tone? Adjust MOD 2's and MOD 4's AMT.</p>
+<p class="unverified">The ADSR targets (0.08 and 0.6 s). <b>Report back:</b> which hex values give them?</p>
+
+<p class="demo-note app-only">The demo plays the notes and the slides on a plain tone; the wow and the
+vibrato are your M8's.</p>
+
+<h2>Things to try</h2>
+<ul>
+  <li>WARP at <code>30</code>: reedier, closer to an ocarina.</li>
+  <li>MOD 2's AMT at <code>06</code>: a cassette left in a hot car.</li>
+</ul>
+
+<p>The lead is the <a href="page:whistle-lead">Whistle lead</a> card.
+Next: <a href="page:polar-orbit-9">step 9, the build</a>.</p>
+</main>
+</body>
+</html>

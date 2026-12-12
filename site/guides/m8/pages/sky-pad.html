@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky pad</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+
+<m8-player src="../patches/sky-pad.json" focus="4" label="Polar Orbit's pad: the A loop, then the B loop"></m8-player>
+
+<p class="kicker">Patch card · Hypersynth · pad</p>
+<h1>Sky pad</h1>
+
+<p>A warm, soft, wide chord on one held note, slightly seasick: five sine-organ voices stacked mostly in
+fifths, a slow tape wow, and a filter that breathes once every seven bars. Polar Orbit's pad
+(<a href="page:polar-orbit-2">step 2</a>). Where the <a href="page:tide-pad">Tide pad</a> is soft saws
+in close voicings, this one is sines spread wide, so it never thickens.</p>
+
+<p class="demo-note app-only">The browser plays the notes, the bank changes and the swell on a plain
+tone; the sine organ is your M8's.</p>
+
+<m8-instrument inst="05" show="params banks"></m8-instrument>
+
+<h2>Why these values</h2>
+<ul>
+  <li><b>SHAPE SINE ORGAN</b> (new in 6.6): gentle, so the chord's one whole step shimmers instead of
+  beating. The sine shapes are quieter on purpose, hence <b>DRY C0</b>.</li>
+  <li><b>Bank 00, <code>00 07 0E 10 17</code></b> on F-3: F3 C4 G4 A4 E5, Fmaj9. <b>Bank 01,
+  <code>00 06 0E 10 15</code></b>: F3 B3 G4 A4 D5, G/F. Only two voices move between them. Delete each
+  bank's sixth slot with <kbd>OPTION</kbd>+<kbd>EDIT</kbd>.</li>
+  <li><b>SWARM 06</b>: a small detune. <b>WIDTH E0, MFX 28, REV 70</b>: the sky is wide and lives in the reverb.</li>
+  <li><b>SUBOSC 80</b>: off. <b>CUTOFF 70, RES 10</b>: warm, with a little body for the breathing.</li>
+</ul>
+<m8-instrument inst="05" show="mods"></m8-instrument>
+<ul>
+  <li><b>MOD 1, ADSR on VOLUME, ATK C2, REL CB</b>: 2.9 s in, 3.7 s out after an OFF.</li>
+  <li><b>MOD 2, LFO on CUTOFF, FREQ 70</b>: seven bars a breath, out of step with eight-bar rows.</li>
+  <li><b>MOD 3, LFO on PITCH, AMT 01, FREQ 18</b>: the smallest wow, a bar and a half a cycle.</li>
+</ul>
+
+<h2>Play it</h2>
+<p>One <code>F-3</code> per eight bars; <code>CRD 01</code> and <code>CRD 00</code> on rows with no note change the
+chord without striking it again. Under it, the bass holds F (the A loop), then walks D, B♭, F, C under the
+frozen bank 00 (the B loop): one chord, four names.</p>
+<m8-roll tracks="4,3"></m8-roll>
+<m8-progression list></m8-progression>
+
+<h2>Try</h2>
+<ul>
+  <li>SOFT SAW instead of SINE ORGAN: Low Tide's warmth, more edge.</li>
+  <li>SWARM 10 and WIDTH FF: a bigger, blurrier sky.</li>
+</ul>
+
+<p class="unverified">Not yet tried on an M8: SINE ORGAN's name on the SHAPE list and whether it has enough
+upper partials for the filter to be heard; and whether a slot reaches <code>17</code>.</p>
+</main>
+</body>
+</html>

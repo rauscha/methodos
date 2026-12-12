@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Orbit 7: the pulse</title>
+<link rel="stylesheet" href="../kit/m8kit.css">
+<script type="module" src="../kit/m8kit.js"></script>
+</head>
+<body>
+<main>
+<m8-player src="../songs/polar-orbit.json" step="7" focus="1,3" label="The kick and rim with the bass, as plain drums"></m8-player>
+
+<p class="kicker">Polar Orbit · step 7 of 10</p>
+<h1>The pulse</h1>
+
+<p>A slow, soft beat made from nothing: a sine wave whose pitch falls makes the kick, and a short burst of
+filtered noise makes the rim. Low Tide used the Macrosynth's ready-made 808 models; this time you build
+the drums yourself. The kick should be felt more than heard, like a kick drum through a wall; the rim dry
+and dusty, sometimes a hair late.</p>
+
+<m8-roll tracks="1,3"></m8-roll>
+
+<div class="listen"><span class="label book-only">Listen for</span>A thump on beat 1 and on the "and" of 2,
+with no click at the front. A rim on beat 3 only: half-time, so the beat feels half as fast as the
+tempo. In bars 4, 7 and 8 the rim sits a fraction late, and bar 7 has a ghost rim on the "and" of 4,
+barely there.</div>
+
+<h2>00 WALL KICK: a sine and a pitch drop</h2>
+<m8-instrument inst="00"></m8-instrument>
+<ul>
+  <li><b>WAVSYNTH, SHAPE SINE, MULT 00, WARP 00</b>: one pure cycle, the round body.</li>
+  <li><b>LOWPASS, CUTOFF 60</b>: the wall, taking off the top of the drop.</li>
+  <li><b>AMP 20, LIM SIN</b>: a little gain into the sine limiter, which feeds the overflow through a sine
+  (manual p. 58): a soft rounding that adds a little third harmonic, so the thump reads on small speakers
+  without a click.</li>
+  <li><b>TRANSP. OFF</b>: drums shouldn't follow a song transpose. <b>DRY D0</b>, center, no sends.</li>
+</ul>
+<m8-envelope inst="00" mod="1"></m8-envelope>
+<ul>
+  <li><b>MOD 1, ADSR on VOLUME</b>: ATK about <b>0.004 s</b>, DEC about <b>0.35 s</b>, SUS <code>00</code>, REL
+  about <b>0.05 s</b>, by the help line. An ADSR rather than an AHD because its attack can be a few
+  milliseconds; an AHD's shortest step is a tick, 32 ms at this tempo. 4 ms is too short to hear as a fade
+  and long enough to kill the click. SUS 00 lets it die by itself, so it needs no OFF.</li>
+</ul>
+<m8-envelope inst="00" mod="2"></m8-envelope>
+<ul>
+  <li><b>MOD 2, AHD on PITCH: AMT 60, DEC 05</b>: the drop. The note starts high (about an octave and a half
+  above) and falls onto C2 in 5 ticks, 0.16 s: a slow "thoom", not a club kick's "tick".</li>
+  <li><b>Note</b> <code>C-2</code>, 65 Hz, the fifth of F.</li>
+</ul>
+
+<h2>01 DUST RIM: filtered noise</h2>
+<p>FILTERED NOISE is white noise through a filter whose cutoff follows the note; TIMBRE is its resonance,
+COLOR blends low-pass into high-pass (manual p. 87). The note tunes the rim's "tok", TIMBRE sets how much
+"tok" against "shh", COLOR brush against body: a snare in three controls.</p>
+<m8-instrument inst="01"></m8-instrument>
+<ul>
+  <li><b>TIMBRE 40</b>: a faint wooden pitch, the rim. <b>COLOR C0</b>: mostly high-pass, brush and air.
+  <b>DEGRADE 10</b>: dust. <b>CUTOFF B0</b>: dusty, not crisp.</li>
+  <li><b>MOD 1, AHD on VOLUME: HOLD 01, DEC 06</b>: 7 ticks, a little over a sixteenth.</li>
+  <li><b>REV 38</b>: a little room. <b>PAN 88</b>: a hair right of the kick.</li>
+  <li><b>Note</b> <code>D-6</code>: the filter sits near 1.2 kHz. Higher notes make a smaller, tighter rim.</li>
+</ul>
+
+<h2>The beat</h2>
+<m8-phrase phrase="12" compact></m8-phrase>
+<m8-phrase phrase="14"></m8-phrase>
+<ul>
+  <li><b>Phrase 12</b>: kick on row 0 (V <code>68</code>) and row 6 (V <code>58</code>), the "and" of 2; rim on
+  row 8, beat 3.</li>
+  <li><b>Phrase 13</b>: the same, with <code>MTT 06</code> on the rim: six eighths of a tick, about 24 ms late.
+  A hair behind the beat, the way a relaxed player lands.</li>
+  <li><b>Phrase 14</b>: phrase 13 plus a ghost rim on row E, V <code>20</code>.</li>
+  <li><b>Phrase 11</b>: the kick alone (for step 9's row 05). Track 1 plays one instrument at a time, so the
+  rim cuts the kick's tail; by beat 3 the kick has already died.</li>
+</ul>
+
+<h2>Enter it</h2>
+<ol class="do">
+  <li>Instruments <code>00</code> (WAVSYNTH) and <code>01</code> (MACROSYN), as above.</li>
+  <li>Phrases <code>11</code> to <code>14</code>. Chain <code>12</code>: <code>12 12 12 13 12 12 14 13</code>.</li>
+  <li>Song view, track 1: chain <code>12</code> in rows 00 and 01, replacing the hiss's chain 13. The hiss
+  comes back where the drums rest, in step 9.</li>
+</ol>
+<m8-chain chain="12" compact></m8-chain>
+
+<h2>The bass makes room</h2>
+<p>The kick's C2 and the bass's F1 both land on beat 1. Instrument 04's free MOD 4 takes Overpass's duck:
+a trig envelope on VOLUME, fired by track 1. SRC <code>80</code> is track 1 (above 7F, SRC counts tracks).
+AMT negative, about 25%; ATK 00, HOLD 02, DEC 0C. Each kick pulls the bass down a little for a moment.</p>
+<m8-envelope inst="04" mod="4" subject="the bass"></m8-envelope>
+
+<p class="unverified">The kick's pitch drop. <b>Report back:</b> does the pitch fall, and by about an octave and
+a half? If it rises, the amount is signed: try a value above <code>80</code>. If it chirps, lower AMT; if it's a
+dull boom with no "thoom", raise it.</p>
+<p class="unverified">SIZE on a Wavsynth sine. <b>Report back:</b> is SIZE <code>20</code> or <code>FF</code> the
+rounder kick? The manual only calls SIZE the waveform's horizontal size (p. 57).</p>
+<p class="unverified">Clicks. <b>Report back:</b> does any hit click, or do the hits vary in weight? If they vary,
+the oscillator isn't restarting its phase: try <code>SNC 00</code> on the kick rows (added for Wavsynth,
+changelog).</p>
+<p class="unverified">The rim. <b>Report back:</b> does <code>D-6</code> sound like a rim or a hiss? Move the note
+first (B-5 to G-6), then TIMBRE.</p>
+<p class="unverified">The ADSR targets (0.004, 0.35, 0.05 s) and a negative trig AMT on screen. <b>Report
+back:</b> which hex values give them, and how does the negative amount read?</p>
+
+<p class="demo-note app-only">The demo plays a plain kick and snare where these land, with the ducked bass. It
+doesn't play MTT, so the late rims are on time here; the sine and noise are your M8's.</p>
+
+<h2>Things to try</h2>
+<ul>
+  <li>MOD 2's DEC at <code>02</code>: a tighter, more modern kick. At <code>0C</code>, a tom.</li>
+  <li>The rim's COLOR at <code>40</code>: more body, closer to a snare.</li>
+  <li><code>MTT 0C</code> on the rim: properly late, a drunk drummer.</li>
+</ul>
+
+<p>The kick and rim are the <a href="page:drums-from-scratch">Drums from scratch</a> card.
+Next: <a href="page:polar-orbit-8">step 8, the theme</a>.</p>
+</main>
+</body>
+</html>
