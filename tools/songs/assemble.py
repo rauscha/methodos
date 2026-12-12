@@ -24,8 +24,11 @@ def phrases_md():
 
 def chains_md():
     lines = ["| Chain | Track | Phrases in order (one bar each) | TSP | Step | What it is |", "|---|---|---|---|---|---|"]
+    ctsp = getattr(mod, "CTSP", {})
     for ch in mod.CORDER:
-        lines.append(f"| {ch} | {mod.CTRACK[ch]} | {' '.join(mod.C[ch])} | — | {mod.CSTEP[ch]} | {mod.CDESC[ch]} |")
+        t = ctsp.get(ch)
+        tsp = (t[0] if len(set(t)) == 1 else " ".join(t)) if t else "—"
+        lines.append(f"| {ch} | {mod.CTRACK[ch]} | {' '.join(mod.C[ch])} | {tsp} | {mod.CSTEP[ch]} | {mod.CDESC[ch]} |")
     return "\n".join(lines)
 
 text = open(tpl).read()

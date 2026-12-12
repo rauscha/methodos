@@ -66,11 +66,14 @@ def phrases(P):
     return out
 
 
-def chains(C, CSTEP, extra=None):
+def chains(C, CSTEP, extra=None, tsp=None):
+    """tsp: optional {chain: [hex per phrase]}, the chain view's TSP column (Low Tide's "tsp")."""
     out = {}
     for k, phs in C.items():
         st, un = step_of(CSTEP.get(k, 0))
-        out[k] = [dict(ph=p, step=st, **({"until": un} if un is not None else {})) for p in phs]
+        ts = (tsp or {}).get(k, [])
+        out[k] = [dict(ph=p, step=st, **({"until": un} if un is not None else {}),
+                       **({"tsp": ts[j]} if j < len(ts) and ts[j] != "00" else {})) for j, p in enumerate(phs)]
     for k, (phs, st) in (extra or {}).items():
         out[k] = [{"ph": p, "step": st} for p in phs]
     return out
