@@ -1,0 +1,42 @@
+:root { --bg:#fbfaf6; --ink:#1d1b17; --ink2:#4a463e; --rule:#d5cfc2; --code:#efebe1; --key:#ffffff; --keyd:#2a2721; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1e1c17; --ink:#ece7dc; --ink2:#c9c2b4; --rule:#4a453b; --code:#2a2721; --key:#d9d3c6; --keyd:#121110; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Georgia, "Iowan Old Style", serif; }
+main { max-width: 680px; margin: 0 auto; padding: 22px 16px 64px; }
+h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 10px; }
+h2 { font-size: 1.2rem; margin: 30px 0 8px; }
+h3 { font-size: 1.02rem; margin: 22px 0 6px; }
+p, li { color: var(--ink2); }
+strong, b { color: var(--ink); }
+.kicker { font: 600 0.8rem/1.2 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); margin: 0 0 4px; }
+code { font: 0.86rem/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--code); border-radius: 5px; padding: 1px 5px; }
+a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+kbd { font: 700 0.82rem/1 system-ui, sans-serif; border: 1.5px solid var(--ink); border-bottom-width: 3px; border-radius: 5px; padding: 2px 6px; white-space: nowrap; color: var(--ink); }
+ol.do { padding-left: 0; list-style: none; counter-reset: do; }
+ol.do > li { counter-increment: do; position: relative; padding: 4px 0 8px 40px; border-bottom: 1px solid var(--rule); }
+ol.do > li::before { content: counter(do); position: absolute; left: 0; top: 4px; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 50%; text-align: center; font: 700 0.9rem/26px system-ui, sans-serif; color: var(--ink); }
+.screen { font: 700 0.85rem/1 ui-monospace, Menlo, monospace; background: #111; color: #f2f2f2; padding: 2px 6px; border-radius: 3px; letter-spacing: .04em; }
+.box { border: 2px solid var(--ink); border-radius: 8px; padding: 10px 14px; margin: 18px 0; }
+.box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
+.box.unverified { border-style: dashed; }
+.box.unverified::before { content: "Unverified: tell me what your FM-1 does"; display: block; font: 700 0.75rem/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+.box.tip::before { content: "Tip"; display: block; font: 700 0.75rem/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+.box.kids { border-width: 3px; }
+.box.kids::before { content: "Say it like this"; display: block; font: 700 0.75rem/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95rem; }
+th, td { border-bottom: 1px solid var(--rule); padding: 5px 6px; text-align: left; vertical-align: top; color: var(--ink2); }
+th { color: var(--ink); font: 700 0.82rem/1.3 system-ui, sans-serif; }
+figure { margin: 16px 0; } figcaption { font-size: 0.85rem; color: var(--ink2); margin-top: 4px; }
+fm1-keys, fm1-grid, fm1-roll { display: block; overflow-x: auto; margin: 12px 0; }
+fm1-keys svg, fm1-grid svg, fm1-roll svg { display: block; max-width: 100%; height: auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.card { border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px; }
+.card h3 { margin: 0 0 4px; font: 700 1rem/1.25 system-ui, sans-serif; }
+.card p { margin: 4px 0; font-size: 0.93rem; }
+.card .n { font: 800 1.5rem/1 system-ui, sans-serif; float: right; margin-left: 6px; }
+fm1-player { display: block; margin: 0 0 18px; }
+fm1-player button { font: 700 0.95rem/1 system-ui, sans-serif; padding: 9px 16px; border: 2px solid var(--ink); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+fm1-player button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+fm1-player span { font: 0.85rem/1.3 system-ui, sans-serif; color: var(--ink2); margin-left: 10px; }
+.next { margin-top: 30px; font-weight: 600; }
+@media print { fm1-player { display: none; } }
+.book-only { display: none; }

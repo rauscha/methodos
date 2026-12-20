@@ -1,0 +1,186 @@
+{
+  "title": "M-VAVE FM-1 · SLOOP",
+  "subtitle": "Pocket groovebox · SLOOP 2.8.5",
+  "description": "A lo-fi song built step by step on the FM-1 running SLOOP, then a game for making a song with the whole family: everyone adds a track, round after round, until it sounds great.",
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "layout": "steps",
+      "pages": [
+        {
+          "id": "start",
+          "title": "How these pages work",
+          "file": "pages/start.html",
+          "summary": "Key numbers, tap and hold, and what the pictures mean."
+        }
+      ]
+    },
+    {
+      "id": "postcard",
+      "group": "Songs",
+      "title": "Postcard",
+      "description": "Slow lo-fi in D dorian at 88 BPM: Rhodes sevenths, an 808 that follows the kick, a flute tune and a dusty beat. Then sections A to D and a song.",
+      "layout": "steps",
+      "pages": [
+        {
+          "id": "postcard-1",
+          "title": "The plan and a new loop",
+          "file": "pages/postcard-1.html",
+          "summary": "Four chords in D dorian, a new loop at 88, and the recording settings.",
+          "tags": [
+            "harmony",
+            "setup"
+          ]
+        },
+        {
+          "id": "postcard-2",
+          "title": "The beat",
+          "file": "pages/postcard-2.html",
+          "summary": "A boom-bap beat typed into the drum grid, and swing.",
+          "tags": [
+            "drums",
+            "grid",
+            "swing"
+          ]
+        },
+        {
+          "id": "postcard-3",
+          "title": "The chords",
+          "file": "pages/postcard-3.html",
+          "summary": "Chord mode: one finger per seventh chord, voice leading on, four bars recorded.",
+          "tags": [
+            "chords",
+            "recording"
+          ]
+        },
+        {
+          "id": "postcard-4",
+          "title": "The bass",
+          "file": "pages/postcard-4.html",
+          "summary": "808 BOOM on each root, twice a bar, with the kick.",
+          "tags": [
+            "bass",
+            "recording"
+          ]
+        },
+        {
+          "id": "postcard-5",
+          "title": "The tune",
+          "file": "pages/postcard-5.html",
+          "summary": "Keys locked to the scale, a twelve-note flute tune.",
+          "tags": [
+            "melody",
+            "scale"
+          ]
+        },
+        {
+          "id": "postcard-6",
+          "title": "A fill and the mix",
+          "file": "pages/postcard-6.html",
+          "summary": "Fill-only snares called with one finger; reverb, echo, dust, duck, vinyl.",
+          "tags": [
+            "fill",
+            "effects",
+            "mix"
+          ]
+        },
+        {
+          "id": "postcard-7",
+          "title": "Sections and the song",
+          "file": "pages/postcard-7.html",
+          "summary": "Four sections cut from the full loop, played live, then written into a song.",
+          "tags": [
+            "song mode",
+            "sections"
+          ],
+          "links": [
+            "family-2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "group": "Songs",
+      "title": "The family song",
+      "description": "The FM-1 goes round the table. Everyone adds one thing per turn; after each round you listen, vote and save, until everyone says done.",
+      "layout": "steps",
+      "pages": [
+        {
+          "id": "family-1",
+          "title": "How the game works",
+          "file": "pages/family-1.html",
+          "summary": "Player and engineer, the rounds, the vote, house rules.",
+          "tags": [
+            "family",
+            "rules"
+          ]
+        },
+        {
+          "id": "family-2",
+          "title": "Setting up for the family",
+          "file": "pages/family-2.html",
+          "summary": "Back up Postcard, a new loop, the family picks tempo, key and mood, no wrong notes.",
+          "tags": [
+            "family",
+            "setup",
+            "backup"
+          ]
+        },
+        {
+          "id": "family-3",
+          "title": "Round 1: four tracks",
+          "file": "pages/family-3.html",
+          "summary": "The engineer's script and the four turn cards: drums, bass, chords, tune.",
+          "tags": [
+            "family",
+            "recording"
+          ]
+        },
+        {
+          "id": "family-4",
+          "title": "Round 2 and on: the move menu",
+          "file": "pages/family-4.html",
+          "summary": "Ten moves to pick from, the DJ's effects, saving each round.",
+          "tags": [
+            "family",
+            "effects"
+          ]
+        },
+        {
+          "id": "family-5",
+          "title": "The finish",
+          "file": "pages/family-5.html",
+          "summary": "The rounds as a song, a name, a performance, a recording, a backup.",
+          "tags": [
+            "family",
+            "song mode",
+            "recording"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Look it up",
+      "layout": "cards",
+      "pages": [
+        {
+          "id": "cheat-sheet",
+          "title": "Cheat sheet",
+          "file": "pages/cheat-sheet.html",
+          "summary": "Every button and combination this guide uses, on one page.",
+          "tags": [
+            "reference"
+          ]
+        }
+      ]
+    }
+  ],
+  "files": [
+    "kit/fm1.css",
+    "kit/fm1.js",
+    "songs/postcard.json"
+  ]
+}
